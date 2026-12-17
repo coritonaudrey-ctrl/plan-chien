@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plan chien réactif</title>
-<meta name="claude:search" content="Application de suivi et de motivation pour rééduquer un chien réactif envers les animaux : plan en six phases, checklist de balade, journal avec courbe de distance, objectifs hebdomadaires, badges, messages d’encouragement et sources scientifiques. Exercices laisse, vol et rappel. Onglets matériel avec prix, jeux et récompenses, et fiche du chien. Sauvegarde et restauration des données. Installable, fonctionne hors connexion. Style boho : arches, sable, terracotta et sauge.">
+<meta name="claude:search" content="Application de suivi et de motivation pour rééduquer un chien réactif envers les animaux : plan en six phases, checklist de balade, journal avec courbe de distance, objectifs hebdomadaires, badges, messages d’encouragement et sources scientifiques. Exercices laisse, vol et rappel. Carnet de lieux de balade calmes avec itinéraire. Onglets matériel avec prix, jeux et récompenses, et fiche du chien. Sauvegarde et restauration des données. Installable, fonctionne hors connexion. Style boho : arches, sable, terracotta et sauge.">
 <meta name="description" content="Plan de rééducation pour chien réactif : phases, journal, exercices, fiche du chien. Fonctionne hors connexion.">
 <meta name="theme-color" content="#f4eadc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a1f19" media="(prefers-color-scheme: dark)">
@@ -75,6 +75,7 @@ svg.ch{width:100%;height:auto;display:block}
 .bd span{font-size:28px;display:block}
 .src{padding:10px 0;border-top:1px dashed var(--line)}
 .src b{display:block}.src a{color:var(--terra);word-break:break-all;font-size:14px}
+.pl{border-top:1px dashed var(--line);padding:12px 0}.pl b{font-size:17px}.pl .tags{margin:4px 0}.pl .tags span{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:10px;margin:2px 4px 2px 0;background:var(--bg);border:1px solid var(--line)}.pl .tags .ok{background:#8fc9a0;border-color:#8fc9a0;color:#2a2a20}.pl .tags .no{background:#e58e7f;border-color:#e58e7f;color:#2a1a10}.pl .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pl .acts a{color:var(--terra);font-size:14px;font-weight:700;padding:6px 4px}
 .backup{display:flex;gap:10px;margin:12px 0 10px}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:600px;margin:auto;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:24px 24px 12px 12px;font-family:Fraunces,Georgia,serif;font-style:italic;opacity:0;pointer-events:none;transition:opacity .3s;z-index:5}
 #toast.on{opacity:1}
@@ -98,6 +99,29 @@ svg.ch{width:100%;height:auto;display:block}
 <div class="card sage"><h3>Une séance, pas à pas (5 à 10 min)</h3>
 <ol style="padding-left:20px;margin:0"><li>Repère l’animal avant lui.</li><li>Reste à la distance où il regarde sans réagir.</li><li>Il regarde, tu dis « oui », il revient vers toi : friandise.</li><li>Après 3 à 5 répétitions calmes, éloigne-toi et fais une pause.</li><li>Termine sur une réussite.</li></ol></div>
 <div class="card rose"><h3>Si ça monte</h3><p style="margin:0">Demi-tour calme et rapide, sans crier ni tirer sur la laisse. Tu étais un peu trop près : note la distance, recommence plus loin la prochaine fois. Ça fait partie du plan.</p></div>
+</section>
+<section id="lieux">
+<div class="card sun"><h3>Le bon lieu pour Maiko</h3><ul style="padding-left:20px;margin:0">
+<li><b>Vue dégagée</b> : tu repères les animaux de loin, avant lui (champs, larges allées).</li>
+<li><b>Peu de chiens en liberté</b> : évite les parcs à chiens et les « spots » connus des promeneurs.</li>
+<li><b>Heures creuses</b> : tôt le matin, en semaine, à l’heure du repas.</li>
+<li><b>Deux sorties possibles</b> : pour faire demi-tour sans croiser.</li>
+<li><b>Pas de clôtures avec chiens qui aboient</b> ni de pâtures à chevaux au bord du chemin.</li>
+<li><b>Accès en voiture</b> : la voiture sert de pause et d’abri si ça monte.</li></ul></div>
+<details class="card sage" id="plf" style="padding:0"><summary style="padding:16px">Ajouter un lieu<small>Note un endroit testé ou à essayer</small></summary><div class="body">
+<input type="hidden" id="p_i">
+<label for="p_n">Nom du lieu</label><input id="p_n" type="text" placeholder="ex. Chemin derrière le stade">
+<div class="row"><div><label for="p_t">Type</label><select id="p_t"><option>Forêt</option><option>Champs, chemin agricole</option><option>Bord de l’eau</option><option>Parc</option><option>Zone calme (parking, zone d’activité)</option><option>Autre</option></select></div>
+<div><label for="p_d">Trajet</label><input id="p_d" type="text" placeholder="ex. 10 min en voiture"></div></div>
+<div class="row"><div><label for="p_c">Chiens croisés</label><select id="p_c"><option value="0">Rarement</option><option value="1">Parfois</option><option value="2">Souvent</option></select></div>
+<div><label for="p_v">Vue</label><select id="p_v"><option value="0">Dégagée</option><option value="1">Moyenne</option><option value="2">Fermée (virages, haies)</option></select></div></div>
+<label for="p_h">Meilleures heures</label><input id="p_h" type="text" placeholder="ex. avant 8 h en semaine">
+<label for="p_a">Adresse ou point de départ (pour l’itinéraire)</label><input id="p_a" type="text" placeholder="ex. parking de la forêt, ou une adresse">
+<label for="p_o">Notes</label><textarea id="p_o" rows="2" placeholder="Où se garer, pièges à éviter, demi-tours possibles"></textarea>
+<button class="main" id="p_s">Enregistrer le lieu</button></div></details>
+<div class="card"><h3>Mes lieux</h3><div id="pll"></div>
+<p class="hint">Ces lieux restent sur ton téléphone uniquement : ils ne sont pas publiés en ligne. Ils sont inclus dans tes sauvegardes.</p>
+<button class="ghost" id="pimp">Importer une liste de lieux</button><input type="file" id="pimpf" accept=".json,application/json" hidden></div>
 </section>
 <section id="journal">
 <div class="card sun"><h3>Nouvelle séance</h3>
@@ -171,13 +195,13 @@ var SRC=[
 {t:"AVSAB (American Veterinary Society of Animal Behavior), position statement sur le dressage.",n:"Citée dans un article d’Undark : aucune preuve que l’aversif soit nécessaire au dressage ou à la rééducation. Je n’ai pas ouvert le texte original.",u:""},
 {t:"McDevitt L., Control Unleashed (LAT) ; Stewart G., Behavior Adjustment Training 2.0 (BAT).",n:"Livres de praticiennes à l’origine de ces exercices. Je n’ai pas trouvé d’étude contrôlée à citer pour eux : ils reposent sur la pratique clinique.",u:""}];
 var MSG=["Aujourd’hui, une séance courte suffit.","Chaque regard vers toi est une victoire.","Reculer d’un pas, c’est avancer intelligemment.","Ton chien apprend à son rythme, et toi aussi.","Une mauvaise séance n’efface pas les bonnes.","La régularité compte plus que la durée.","Tu fais partie de ceux qui ne lâchent pas."];
-function blank(){return{done:{},prep:{},log:[],bd:{},dog:{},sk:{}}}
+function blank(){return{done:{},prep:{},log:[],bd:{},dog:{},sk:{},places:[]}}
 var S=blank();
 try{var raw=localStorage.getItem("chien-v1");if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
 function save(){try{localStorage.setItem("chien-v1",JSON.stringify(S))}catch(e){}}
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-var TABS=[["plan","Plan"],["skills","Exercices"],["walk","Balade"],["journal","Journal"],["wins","Succès"],["gear","Matériel"],["dog","Mon chien"],["know","Savoir"]];
+var TABS=[["plan","Plan"],["skills","Exercices"],["walk","Balade"],["lieux","Lieux"],["journal","Journal"],["wins","Succès"],["gear","Matériel"],["dog","Mon chien"],["know","Savoir"]];
 function tabs(){var n=$("tabs");n.innerHTML="";TABS.forEach(function(t){var b=document.createElement("button");b.textContent=t[1];b.setAttribute("role","tab");b.dataset.t=t[0];b.onclick=function(){show(t[0])};n.appendChild(b)})}
 function show(id){TABS.forEach(function(t){$(t[0]).classList.toggle("on",t[0]===id)});[].forEach.call($("tabs").children,function(b){b.setAttribute("aria-selected",b.dataset.t===id)});history.replaceState(null,"","#"+id);if(id==="wins")wins()}
 var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},4000)}
@@ -255,9 +279,33 @@ S.log.push({d:d,r:r,s:$("esp").value,n:$("note").value.trim(),t:Date.now(),dt:ne
 var after=stats(),nb=BD.filter(function(b){return b[2](after)&&!b[2](before)})[0];save();$("note").value="";$("dist").value="";journal();dogInfo();backupHint();
 toast(nb?"Nouvelle étape débloquée : "+nb[1]+" !":r<=1?"Belle séance. Ton chien a appris quelque chose aujourd’hui.":"Tu l’as notée, c’est exactement ce qui fait avancer. Prochaine fois, un peu plus loin.")};
 $("resetPrep").onclick=function(){S.prep={};save();prep()};
-function renderAll(){plan();prep();journal();wins();dogInfo();skills();backupHint()}
+function renderAll(){places();plan();prep();journal();wins();dogInfo();skills();backupHint()}
 $("wipe").onclick=function(){if($("wipe").dataset.c){S=blank();save();$("wipe").textContent="Effacer toute ma progression";delete $("wipe").dataset.c;renderAll()}else{$("wipe").dataset.c=1;$("wipe").textContent="Appuie encore pour confirmer"}};
 
+
+/* ---- Lieux de balade ---- */
+var CH=["Rarement des chiens","Parfois des chiens","Souvent des chiens"],VU=["Vue dégagée","Vue moyenne","Vue fermée"],AV={ok:"Testé : bien",moy:"Testé : moyen",non:"À éviter"};
+function score(x){return(2-(+x.c||0))+(2-(+x.v||0))}
+function places(){S.places=S.places||[];var L=S.places.map(function(x,i){return[x,i]});
+L.sort(function(a,b){var r=function(x){return x.av==="non"?-10:x.av==="ok"?3:x.av==="moy"?1:0};return(r(b[0])+score(b[0]))-(r(a[0])+score(a[0]))});
+$("plf").open=!S.places.length&&!$("p_i").value?true:$("plf").open;
+$("pll").innerHTML=L.length?L.map(function(e){var x=e[0],i=e[1],sc=score(x),q=encodeURIComponent(x.a||x.n);
+return'<div class="pl"><b>'+esc(x.n)+'</b><div class="tags">'+(x.av?'<span class="'+(x.av==="ok"?"ok":x.av==="non"?"no":"")+'">'+AV[x.av]+(x.last?" · "+esc(x.last):"")+"</span>":"")+(sc>=3&&x.av!=="non"?'<span class="ok">Idéal pour Maiko</span>':"")+"<span>"+esc(x.t)+"</span>"+(x.d?"<span>"+esc(x.d)+"</span>":"")+"<span>"+CH[+x.c||0]+"</span><span>"+VU[+x.v||0]+"</span></div>"+
+(x.h?'<div class="hint">Meilleures heures : '+esc(x.h)+"</div>":"")+(x.o?"<div>"+esc(x.o)+"</div>":"")+
+'<div class="acts"><a href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">Itinéraire</a><button class="ghost" data-av="ok" data-i="'+i+'">Bien</button><button class="ghost" data-av="moy" data-i="'+i+'">Moyen</button><button class="ghost" data-av="non" data-i="'+i+'">À éviter</button><button class="ghost" data-ed="'+i+'">Modifier</button><button class="ghost" data-dl="'+i+'">Suppr.</button></div></div>'}).join(""):'<div class="empty">Aucun lieu pour l’instant. Ajoute ton premier coin calme.</div>';
+[].forEach.call($("pll").querySelectorAll("[data-av]"),function(b){b.onclick=function(){var x=S.places[+b.dataset.i];x.av=b.dataset.av;x.last=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"short"});save();places();toast(x.av==="ok"?"Super, un bon coin de plus pour Maiko.":x.av==="non"?"Noté : on l’évite pour l’instant.":"Noté. Essaie à une autre heure.")}});
+[].forEach.call($("pll").querySelectorAll("[data-ed]"),function(b){b.onclick=function(){var x=S.places[+b.dataset.ed];$("p_i").value=b.dataset.ed;$("p_n").value=x.n||"";$("p_t").value=x.t||"Autre";$("p_d").value=x.d||"";$("p_c").value=x.c||0;$("p_v").value=x.v||0;$("p_h").value=x.h||"";$("p_a").value=x.a||"";$("p_o").value=x.o||"";$("plf").open=true;$("p_s").textContent="Enregistrer les modifications";$("plf").scrollIntoView({behavior:"smooth"})}});
+[].forEach.call($("pll").querySelectorAll("[data-dl]"),function(b){b.onclick=function(){if(!b.dataset.c){b.dataset.c=1;b.textContent="Confirmer ?";return}S.places.splice(+b.dataset.dl,1);save();places()}})}
+$("p_s").onclick=function(){var n=$("p_n").value.trim();if(!n){$("p_n").focus();return}
+var x={n:n,t:$("p_t").value,d:$("p_d").value.trim(),c:+$("p_c").value,v:+$("p_v").value,h:$("p_h").value.trim(),a:$("p_a").value.trim(),o:$("p_o").value.trim()},i=$("p_i").value;
+if(i!==""){var old=S.places[+i];x.av=old.av;x.last=old.last;S.places[+i]=x}else S.places.push(x);
+save();["p_i","p_n","p_d","p_h","p_a","p_o"].forEach(function(k){$(k).value=""});$("p_c").value=0;$("p_v").value=0;$("p_s").textContent="Enregistrer le lieu";$("plf").open=false;places();toast("Lieu enregistré.")};
+$("pimp").onclick=function(){$("pimpf").value="";$("pimpf").click()};
+$("pimpf").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var o;try{o=JSON.parse(r.result)}catch(e){toast("Ce fichier n’est pas une liste de lieux.");return}
+var L=Array.isArray(o)?o:(o&&(o.places||(o.data&&o.data.places)));if(!Array.isArray(L)){toast("Ce fichier n’est pas une liste de lieux.");return}
+var have={},k=0;S.places.forEach(function(x){have[(x.n||"").toLowerCase()]=1});
+L.forEach(function(x){if(x&&typeof x.n==="string"&&!have[x.n.toLowerCase()]){S.places.push({n:x.n,t:String(x.t||"Autre"),d:String(x.d||""),c:+x.c||0,v:+x.v||0,h:String(x.h||""),a:String(x.a||""),o:String(x.o||"")});have[x.n.toLowerCase()]=1;k++}});
+save();places();toast(k?k+" lieu"+(k>1?"x":"")+" ajouté"+(k>1?"s":"")+".":"Ces lieux sont déjà dans ta liste.")};r.readAsText(f)};
 /* ---- Sauvegarde et restauration ---- */
 function backupHint(){var t=S.lastBackup,n=S.log.length;
 $("lastb").textContent=t?"Dernière sauvegarde : "+new Date(t).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})+".":(n?"Aucune sauvegarde pour l’instant.":"")}
