@@ -1,0 +1,21 @@
+{
+  "name": "Plan chien réactif",
+  "short_name": "Plan chien",
+  "description": "Plan de rééducation pour chien réactif : phases, journal, exercices et fiche du chien. Fonctionne hors connexion.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4eadc",
+  "theme_color": "#f4eadc",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Noter une séance", "url": "./#journal", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Avant la balade", "url": "./#walk", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

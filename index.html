@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan chien réactif</title>
+<meta name="claude:search" content="Application de suivi et de motivation pour rééduquer un chien réactif envers les animaux : plan en six phases, checklist de balade, journal avec courbe de distance, objectifs hebdomadaires, badges, messages d’encouragement et sources scientifiques. Exercices laisse, vol et rappel. Onglets matériel avec prix, jeux et récompenses, et fiche du chien. Sauvegarde et restauration des données. Installable, fonctionne hors connexion. Style boho : arches, sable, terracotta et sauge.">
+<meta name="description" content="Plan de rééducation pour chien réactif : phases, journal, exercices, fiche du chien. Fonctionne hors connexion.">
+<meta name="theme-color" content="#f4eadc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a1f19" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Plan chien">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:Fraunces;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/fraunces-600.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/fraunces-italic.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/nunito.woff2) format("woff2")}
+:root{--bg:#f4eadc;--card:#fbf5ea;--ink:#4a3426;--mute:#7d6454;--terra:#c46b49;--sage:#8a9a7b;--sun:#d9a441;--rose:#dfaea6;--line:#dcc9b0;--onT:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1f19;--card:#372a22;--ink:#f1e4d2;--mute:#c2ad98;--terra:#e08a68;--sage:#a9b898;--sun:#e8b84f;--rose:#d9958c;--line:#54423a;--onT:#2a1f19}}
+:root[data-theme="dark"]{--bg:#2a1f19;--card:#372a22;--ink:#f1e4d2;--mute:#c2ad98;--terra:#e08a68;--sage:#a9b898;--sun:#e8b84f;--rose:#d9958c;--line:#54423a;--onT:#2a1f19}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overscroll-behavior-y:none}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0}
+header{text-align:center;padding:18px 16px 6px;max-width:720px;margin:auto}
+header svg{width:150px;height:auto}
+h1{font-size:28px;color:var(--terra);margin-top:-4px}
+.sub{margin:4px 0 0;color:var(--mute);font-style:italic;font-family:Fraunces,Georgia,serif}
+.today{max-width:720px;margin:14px auto 0;padding:0 16px}
+.today div{background:var(--sage);color:var(--onT);border-radius:30px 30px 14px 14px;padding:14px 18px;font-family:Fraunces,Georgia,serif;font-style:italic;text-align:center}
+nav{display:flex;gap:6px;max-width:720px;margin:14px auto 0;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:1;white-space:nowrap;border:1.5px dashed var(--line);background:var(--card);color:var(--ink);padding:9px 12px;border-radius:999px;font:700 14px Nunito,system-ui;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--terra);color:var(--onT);border:1.5px solid var(--terra)}
+main{max-width:720px;margin:auto;padding:14px 16px 40px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:28px 28px 14px 14px;padding:16px;margin-bottom:14px}
+.card h3{font-size:19px;color:var(--terra);margin-bottom:8px}
+.sun{border-top:6px solid var(--sun)}.rose{border-top:6px solid var(--rose)}.sage{border-top:6px solid var(--sage)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .4s;border-radius:6px}
+details{background:var(--card);border:1.5px solid var(--line);border-radius:22px 22px 12px 12px;margin-bottom:10px}
+summary{padding:14px 16px;cursor:pointer;font:600 17px Fraunces,Georgia,serif;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary small{display:block;font:400 14px Nunito,system-ui;color:var(--mute)}
+.body{padding:0 16px 14px}
+.body h4{margin:12px 0 4px;font:600 15px Fraunces,Georgia,serif;color:var(--terra)}
+.body ul{margin:4px 0;padding-left:20px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--terra);flex:none}
+label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+input[type=number],input[type=text],input[type=date],select,textarea{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:16px Nunito,system-ui}
+button.main{margin-top:12px;width:100%;padding:13px;border:0;border-radius:999px;background:var(--terra);color:var(--onT);font:700 16px Nunito,system-ui;cursor:pointer}
+button.ghost{background:none;border:1.5px dashed var(--line);color:var(--mute);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+button.sec{flex:1;padding:12px;border:1.5px solid var(--terra);border-radius:999px;background:none;color:var(--terra);font:700 15px Nunito,system-ui;cursor:pointer}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.entry{border-top:1px dashed var(--line);padding:10px 0;display:flex;justify-content:space-between;gap:8px}
+.badge{display:inline-block;padding:1px 9px;border-radius:10px;font-size:13px;font-weight:700;color:#3a2a20}
+.empty{color:var(--mute);text-align:center;padding:16px 0}
+.hint{font-size:13px;color:var(--mute)}.gear{border-top:1px dashed var(--line);padding:10px 0}.gear b{display:block}.gear .pr{color:var(--terra);font-weight:700}.gear a{color:var(--terra);font-size:14px}.chips label{display:inline-flex;align-items:center;gap:6px;margin:4px 12px 4px 0;font-weight:400}.chips input{accent-color:var(--terra);width:20px;height:20px}ol.st{padding-left:20px;margin:4px 0}
+svg.ch{width:100%;height:auto;display:block}
+.stats{display:flex;gap:10px;text-align:center}.stats>div{flex:1;background:var(--bg);border-radius:20px 20px 10px 10px;padding:10px 4px}
+.stats b{display:block;font:600 26px Fraunces,Georgia,serif;color:var(--terra)}
+.week{display:flex;gap:8px;justify-content:center;margin:10px 0 4px}
+.week i{width:34px;height:34px;border-radius:17px 17px 6px 6px;border:2px dashed var(--line)}
+.week i.f{background:var(--sun);border:2px solid var(--sun)}
+.bd{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bd div{border:1.5px dashed var(--line);border-radius:22px 22px 10px 10px;padding:12px 10px;text-align:center;opacity:.5}
+.bd div.on{opacity:1;border:1.5px solid var(--sun);background:var(--bg)}
+.bd span{font-size:28px;display:block}
+.src{padding:10px 0;border-top:1px dashed var(--line)}
+.src b{display:block}.src a{color:var(--terra);word-break:break-all;font-size:14px}
+.backup{display:flex;gap:10px;margin:12px 0 10px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:600px;margin:auto;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:24px 24px 12px 12px;font-family:Fraunces,Georgia,serif;font-style:italic;opacity:0;pointer-events:none;transition:opacity .3s;z-index:5}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 200 106" role="img" aria-label="Arches boho"><g fill="none" stroke-width="12" stroke-linecap="round"><path d="M12 100a88 88 0 0 1 176 0" stroke="#dfaea6"/><path d="M30 100a70 70 0 0 1 140 0" stroke="#d9a441"/><path d="M48 100a52 52 0 0 1 104 0" stroke="#c46b49"/><path d="M66 100a34 34 0 0 1 68 0" stroke="#8a9a7b"/></g></svg>
+<h1>Plan chien réactif</h1>
+<p class="sub">Un pas après l’autre, à son rythme.</p>
+</header>
+<div class="today"><div id="msg"></div></div>
+<nav role="tablist" id="tabs"></nav>
+<main>
+<section id="plan"><div id="prog"></div><div class="bar"><i id="pbar"></i></div><div id="phases"></div>
+<div class="card rose"><h3>Si ça stagne</h3><ul style="padding-left:20px;margin:0"><li><b>Trop près ?</b> Double la distance pendant 3 séances.</li><li><b>Trop de stress cumulé ?</b> Accorde 2 jours de repos sans aucun animal en vue.</li><li><b>Friandise trop banale ?</b> Passe au poulet ou au fromage.</li><li><b>Douleur possible ?</b> Retourne chez le vétérinaire.</li><li><b>Rien ne bouge après 6 semaines ?</b> Consulte un comportementaliste.</li></ul></div></section>
+<section id="skills"><div class="card rose"><h3>À savoir avant de commencer</h3><p style="margin:0">À cause de sa réactivité, le rappel sans longe n’est pas un objectif de sécurité : ne lâche jamais Maiko près d’animaux, même s’il rappelle très bien. Entraîne-le toujours en lieu calme, sans animal en vue.</p></div><div id="skl"></div></section>
+<section id="walk">
+<div class="card sun"><h3>Avant chaque balade</h3><div id="prep"></div><button class="ghost" id="resetPrep" style="margin-top:10px">Tout décocher</button></div>
+<div class="card sage"><h3>Une séance, pas à pas (5 à 10 min)</h3>
+<ol style="padding-left:20px;margin:0"><li>Repère l’animal avant lui.</li><li>Reste à la distance où il regarde sans réagir.</li><li>Il regarde, tu dis « oui », il revient vers toi : friandise.</li><li>Après 3 à 5 répétitions calmes, éloigne-toi et fais une pause.</li><li>Termine sur une réussite.</li></ol></div>
+<div class="card rose"><h3>Si ça monte</h3><p style="margin:0">Demi-tour calme et rapide, sans crier ni tirer sur la laisse. Tu étais un peu trop près : note la distance, recommence plus loin la prochaine fois. Ça fait partie du plan.</p></div>
+</section>
+<section id="journal">
+<div class="card sun"><h3>Nouvelle séance</h3>
+<div class="row"><div><label for="dist">Distance seuil (m)</label><input id="dist" type="number" min="0" max="500" inputmode="numeric" placeholder="ex. 25"></div>
+<div><label for="rea">Réaction</label><select id="rea"><option value="0">0 – Calme, revient vers moi</option><option value="1">1 – Tendu mais récupère</option><option value="2">2 – Fixe, refuse la friandise</option><option value="3">3 – Aboie ou tire</option><option value="4">4 – Explosion complète</option></select></div></div>
+<label for="esp">Animal rencontré</label>
+<select id="esp"><option>Chien</option><option>Chat</option><option>Oiseau</option><option>Cheval</option><option>Autre</option></select>
+<label for="note">Note</label><textarea id="note" rows="2" placeholder="Lieu, ce qui a marché, ce qui a déclenché"></textarea>
+<button class="main" id="add">Enregistrer la séance</button></div>
+<div class="card sage"><h3>Évolution de la distance seuil</h3><div id="chart"></div><p class="hint">Les points se colorent selon la réaction. La courbe descend avec le temps, avec des hauts et des bas.</p></div>
+<div class="card"><h3>Historique</h3><div id="list"></div></div>
+</section>
+<section id="wins">
+<div class="card sun"><h3>Cette semaine</h3><div class="week" id="week"></div><p class="hint" style="text-align:center;margin:4px 0 0" id="wtxt"></p></div>
+<div class="stats card"><div><b id="s1">0</b>séances</div><div><b id="s2">0</b>séances calmes</div><div><b id="s3">0</b>critères validés</div></div>
+<div class="card rose"><h3>Mes étapes</h3><div class="bd" id="bd"></div></div>
+</section>
+<section id="gear"><div class="card sage"><h3>Pack de départ</h3><p style="margin:0">Muselière, harnais, Kong et tapis de léchage : à partir d’environ 60 € en prenant les modèles les moins chers ci-dessous, hors longe dont je n’ai pas relevé le prix.</p><p class="hint">Prix relevés sur des boutiques françaises (Zoomalia, Zooplus) lors de ma recherche du 17 décembre 2026. Certaines pages datent de quelques mois : vérifie le prix final avant d’acheter.</p></div><div id="gearl"></div></section>
+<section id="dog"><div class="card sun"><h3>Fiche de mon chien</h3><p class="hint" id="dogl"></p><div id="dogf"></div><p class="hint">Tout s’enregistre automatiquement sur cet appareil. Pense à faire une sauvegarde de temps en temps (onglet Savoir, « Mes données »).</p></div></section>
+<section id="know">
+<div class="card sun"><h3>Les 5 règles qui comptent</h3><ul style="padding-left:20px;margin:0">
+<li><b>Sous le seuil, toujours.</b> Chaque explosion renforce le problème.</li>
+<li><b>Règle des 2 sur 3 :</b> on se rapproche seulement après 2 séances réussies sur 3.</li>
+<li><b>Paliers de 10 à 20 %</b> de distance en moins.</li>
+<li><b>Friandises à haute valeur</b> réservées à ce travail.</li>
+<li><b>Aucune punition</b> : ni coup de laisse, ni collier étrangleur, à piques ou électrique.</li></ul></div>
+<div class="card rose"><h3>Sécurité</h3><ul style="padding-left:20px;margin:0">
+<li>Muselière panier habituée en positif, harnais ajusté, longe de 2 m (pas d’extensible).</li>
+<li>Jamais de contact « pour qu’ils se disent bonjour ».</li>
+<li>Chien en liberté qui approche : place-toi entre eux, change de direction.</li></ul></div>
+<div class="card sage"><h3>Quand consulter</h3><p style="margin:0">Bilan vétérinaire d’abord (douleur, dents, thyroïde). Puis un vétérinaire comportementaliste ou un éducateur certifié en méthodes positives : pour un chien de cette force, il adaptera le plan et jugera si un traitement prescrit peut aider.</p></div>
+<div class="card"><h3>Sources</h3><div id="src"></div>
+<p class="hint">Limites : la plupart de ces études reposent sur des questionnaires de propriétaires ; elles montrent des liens, pas des preuves absolues. Le sevrage précoce augmente le risque, il ne condamne pas ton chien.</p></div>
+<div class="card sun" id="data"><h3>Mes données</h3><p style="margin:0">Tout est enregistré sur cet appareil, rien n’est envoyé sur internet. Une sauvegarde est un petit fichier qui contient ton journal, tes critères validés et la fiche de Maiko : garde-la dans tes fichiers, ton cloud ou envoie-la-toi par mail.</p>
+<div class="backup"><button class="sec" id="exp">Sauvegarder</button><button class="sec" id="imp">Restaurer</button></div>
+<div id="ask" hidden style="background:var(--bg);border-radius:20px 20px 10px 10px;padding:12px;margin-bottom:12px"><p id="askt" style="margin:0 0 10px"></p><div class="backup" style="margin:0"><button class="sec" id="no">Annuler</button><button class="main" id="ok" style="margin:0;flex:1">Restaurer</button></div></div>
+<input type="file" id="impf" accept=".json,application/json" hidden>
+<p class="hint" id="lastb" style="margin:0 0 12px"></p>
+<button class="sec" id="inst" hidden style="width:100%;margin-bottom:12px">Installer sur mon ordinateur</button>
+<button class="ghost" id="wipe">Effacer toute ma progression</button></div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+var PH=[
+{t:"Phase 0 – Bilan et sécurité",w:"Semaines 1 à 2",o:"Écarter une cause médicale, équiper ton chien, repérer les déclencheurs.",
+ex:["Visite vétérinaire : douleur, dents, hanches, thyroïde.","Habituation à la muselière panier, en positif, sur 2 à 3 semaines.","Harnais et longe adaptés.","Choisir 3 à 5 balades calmes et des heures tranquilles."],
+cr:["Vétérinaire consulté","Il met la muselière volontairement","Itinéraires calmes choisis"]},
+{t:"Phase 1 – Fondations sans déclencheur",w:"Semaines 2 à 5",o:"Construire les réflexes loin de tout animal.",
+ex:["Marqueur « oui » suivi d’une friandise (20 répétitions, 3 fois par jour).","Rappel du nom et du regard.","Demi-tour d’urgence : « on y va », il pivote, récompense.","« Touche » de la main.","Tapis de calme à la maison."],
+cr:["Marqueur « oui » acquis","Demi-tour sur signal, 9 fois sur 10 dehors","Touche fiable"]},
+{t:"Phase 2 – Seuil et Regarder-Récompenser",w:"Semaines 4 à 10",o:"Lui apprendre que voir un animal annonce du bon.",
+ex:["Trouver la distance seuil : il voit, ne réagit pas, prend la friandise.","LAT : il regarde l’animal, « oui », il se tourne vers toi, friandise.","5 à 10 min, 3 à 5 fois par semaine.","Remplir le journal à chaque séance."],
+cr:["Seuil identifié et noté","10 séances de suite en réaction 0 ou 1","Il se tourne spontanément vers toi en voyant un animal"]},
+{t:"Phase 3 – Réduire la distance",w:"Semaines 8 à 16",o:"Gagner du terrain par petits paliers.",
+ex:["Règle des 2 sur 3, puis palier de 10 à 20 %.","Réaction 3 ou 4 : retour au palier précédent pour 3 séances.","Varier les animaux sans changer la distance."],
+cr:["Distance divisée par 2 depuis le départ","Aucune réaction 3 ou 4 sur 10 séances","Il récupère seul après une tension"]},
+{t:"Phase 4 – Choix et mouvement (BAT)",w:"Semaines 12 à 24",o:"Le laisser choisir de s’éloigner pour renforcer sa confiance.",
+ex:["Longe lâche : il observe puis s’éloigne de lui-même, récompense.","Croisement à distance en marchant, puis en parallèle.","Arc de cercle à distance constante.","Toujours une porte de sortie."],
+cr:["Il choisit de s’éloigner calmement","Croisement en marchant sans réaction","Parallèle à distance modérée réussi"]},
+{t:"Phase 5 – Généralisation",w:"Semaine 20 et après",o:"Que ça marche partout, avec tous les animaux.",
+ex:["Nouveaux lieux : parc, ville, forêt, marché.","Nouvelles espèces.","Une séance d’entretien par semaine, longtemps."],
+cr:["3 animaux croisés en balade sans stress","Ça marche dans 3 lieux différents","Séance d’entretien hebdomadaire installée"]}];
+var PREP=["Friandises de haute valeur dans la poche","Muselière panier dans le sac","Harnais ajusté, longe de 2 m","Chien dépensé (reniflage) avant de sortir","Itinéraire et heure calmes choisis","Moi : respiration calme, laisse lâche"];
+var SRC=[
+{t:"Ziv G. (2017). The effects of using aversive training methods in dogs – a review. Journal of Veterinary Behavior, 19, 50-60.",n:"Revue de 17 études : les méthodes aversives peuvent nuire à la santé physique et mentale du chien et ne sont pas plus efficaces que la récompense.",u:"https://caninewelfare.centers.purdue.edu/resource/the-effects-of-using-aversive-training-methods-in-dogs-a-review"},
+{t:"Guilherme Fernandes J., Olsson I.A.S., Vieira de Castro A.C. (2017). Do aversive-based training methods actually compromise dog welfare? Applied Animal Behaviour Science, 196, 1-12.",n:"Les méthodes aversives sont liées à des signes de stress, plus de cortisol et des comportements problématiques, avec des limites méthodologiques.",u:"https://agris.fao.org/search/en/records/65df569d7c7033e84bed73b6"},
+{t:"Pierantoni L., Albertini M., Pirrone F. (2011). Prevalence of owner-reported behaviours in dogs separated from the litter at two different ages. Veterinary Record, 169, 468.",n:"140 chiens adultes : une séparation à 30-40 jours est liée à plus de problèmes de comportement qu’à 60 jours (questionnaire de propriétaires).",u:"https://pubmed.ncbi.nlm.nih.gov/21865608/"},
+{t:"VCA Animal Hospitals. Desensitization and counterconditioning.",n:"Principe : exposition progressive sous le seuil, associée à une récompense. Séances au moins 2 fois par semaine, ajout possible de médicaments par un vétérinaire comportementaliste.",u:"https://vcahospitals.com/know-your-pet/dog-behavior-and-training/desensitization-and-counterconditioning"},
+{t:"Animals (2019), 9(10), 767. Four-week desensitization and counter-conditioning program in companion dogs.",n:"Effet modeste sur 4 semaines, 44 % des propriétaires n’ont pas suivi le programme : la régularité compte, des programmes longs et individualisés sont à explorer.",u:"https://www.mdpi.com/2076-2615/9/10/767/htm"},
+{t:"AVSAB (American Veterinary Society of Animal Behavior), position statement sur le dressage.",n:"Citée dans un article d’Undark : aucune preuve que l’aversif soit nécessaire au dressage ou à la rééducation. Je n’ai pas ouvert le texte original.",u:""},
+{t:"McDevitt L., Control Unleashed (LAT) ; Stewart G., Behavior Adjustment Training 2.0 (BAT).",n:"Livres de praticiennes à l’origine de ces exercices. Je n’ai pas trouvé d’étude contrôlée à citer pour eux : ils reposent sur la pratique clinique.",u:""}];
+var MSG=["Aujourd’hui, une séance courte suffit.","Chaque regard vers toi est une victoire.","Reculer d’un pas, c’est avancer intelligemment.","Ton chien apprend à son rythme, et toi aussi.","Une mauvaise séance n’efface pas les bonnes.","La régularité compte plus que la durée.","Tu fais partie de ceux qui ne lâchent pas."];
+function blank(){return{done:{},prep:{},log:[],bd:{},dog:{},sk:{}}}
+var S=blank();
+try{var raw=localStorage.getItem("chien-v1");if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+function save(){try{localStorage.setItem("chien-v1",JSON.stringify(S))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var TABS=[["plan","Plan"],["skills","Exercices"],["walk","Balade"],["journal","Journal"],["wins","Succès"],["gear","Matériel"],["dog","Mon chien"],["know","Savoir"]];
+function tabs(){var n=$("tabs");n.innerHTML="";TABS.forEach(function(t){var b=document.createElement("button");b.textContent=t[1];b.setAttribute("role","tab");b.dataset.t=t[0];b.onclick=function(){show(t[0])};n.appendChild(b)})}
+function show(id){TABS.forEach(function(t){$(t[0]).classList.toggle("on",t[0]===id)});[].forEach.call($("tabs").children,function(b){b.setAttribute("aria-selected",b.dataset.t===id)});history.replaceState(null,"","#"+id);if(id==="wins")wins()}
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},4000)}
+function nDone(){return Object.keys(S.done).length}
+function plan(){var tot=0,ok=0,h="";PH.forEach(function(p,i){var c="";p.cr.forEach(function(x,j){var k=i+"-"+j;tot++;if(S.done[k])ok++;c+='<label class="chk"><input type="checkbox" data-k="'+k+'"'+(S.done[k]?" checked":"")+'><span>'+esc(x)+"</span></label>"});
+var d=p.cr.filter(function(x,j){return S.done[i+"-"+j]}).length;
+h+="<details"+(i===0?" open":"")+"><summary>"+esc(p.t)+"<small>"+esc(p.w)+" · "+d+"/"+p.cr.length+" critères validés</small></summary><div class=\"body\"><p style=\"margin:0\">"+esc(p.o)+"</p><h4>Exercices</h4><ul>"+p.ex.map(function(e){return"<li>"+esc(e)+"</li>"}).join("")+"</ul>"+more(i)+"<h4>On passe à la suite quand</h4>"+c+"</div></details>"});
+$("phases").innerHTML=h;$("prog").innerHTML="<b>"+ok+" sur "+tot+"</b> critères validés";$("pbar").style.width=(tot?ok/tot*100:0)+"%";
+[].forEach.call($("phases").querySelectorAll("input"),function(i){i.onchange=function(){if(i.checked){S.done[i.dataset.k]=1;toast("Bravo, un critère de plus validé.")}else delete S.done[i.dataset.k];save();var o=[].map.call($("phases").querySelectorAll("details"),function(x){return x.open});plan();[].forEach.call($("phases").querySelectorAll("details"),function(x,n){x.open=o[n]})}})}
+function prep(){$("prep").innerHTML=PREP.map(function(x,i){return'<label class="chk"><input type="checkbox" data-p="'+i+'"'+(S.prep[i]?" checked":"")+"><span>"+esc(x)+"</span></label>"}).join("");
+[].forEach.call($("prep").querySelectorAll("input"),function(i){i.onchange=function(){S.prep[i.dataset.p]=i.checked;save()}})}
+var PH2=[
+{p:["Jours 1 à 3 : rendez-vous vétérinaire, noter les zones de douleur suspectées.","Jours 3 à 10 : poser la muselière sur la table avec une friandise au fond, sans l’attacher.","Jours 10 à 17 : il glisse le museau dedans, tu comptes jusqu’à 3, friandise.","Jours 17 à 21 : sangle fermée 5 secondes, puis 30, puis 2 minutes à la maison.","Semaine 3 : la porter 10 min en promenade, sans animal en vue."],a:"Ne la mets jamais pour la première fois en situation de stress."},
+{p:["Marqueur : 20 « oui » + friandise, 3 fois par jour pendant une semaine.","Nom : il tourne la tête, « oui », friandise (salon, jardin, puis dehors).","Demi-tour : l’attirer avec une friandise, puis dire « on y va » juste avant le mouvement.","Touche : cible de la main à 10 cm, puis 1 m, puis en marchant.","Tapis : récompenser chaque pas vers le tapis, puis le coucher, puis la durée (5 s à 5 min)."],a:"Chaque exercice se réussit 8 fois sur 10 avant de changer de lieu."},
+{p:["Observer sans rien faire pendant 3 balades pour noter à quelle distance il réagit.","Fixer le seuil au double de cette distance pour commencer.","Séances 1 à 5 : LAT à ce seuil (5 répétitions, puis pause).","Séances 6 à 10 : même distance, avec un animal qui bouge.","Valider : il se tourne vers toi sans signal, 3 fois de suite."],a:"Si tu hésites entre deux distances, prends la plus grande."},
+{p:["Palier 1 : seuil −10 %, 3 séances.","Palier 2 : seuil −20 %, 3 séances.","Palier 3 : la moitié du seuil de départ.","Après un jour difficile (bruit, stress) : retour au palier précédent.","Un seul facteur change à la fois : la distance, puis le mouvement, puis le nombre d’animaux."],a:"Jamais plus d’une difficulté ajoutée par séance."},
+{p:["Longe de 3 à 5 m : il explore jusqu’au bout de la longe.","Il regarde l’animal sans réagir : laisse-le s’éloigner quand il veut.","Arc de cercle autour de l’animal, à distance constante.","Croisement en marchant à la distance validée, friandise à chaque pas.","Parallèle : même sens, puis sens inverse."],a:"Quand il choisit de se détourner, félicite-le : c’est exactement ce qu’on veut."},
+{p:["Même exercice dans 3 lieux différents (rue, parc, forêt).","Mêmes distances avec 3 espèces différentes.","Heures plus chargées, une à la fois.","Séances de 5 min à la fin des balades normales.","Réduire la fréquence des friandises : 1 fois sur 2, puis 1 sur 3."],a:"Garde des jackpots (poignée de friandises) pour les très belles réussites."},
+{p:["Croiser un chien tenu en laisse sur un trottoir, à distance validée.","Passer devant un jardin où un chien aboie.","Terrasse de café, marché, gare : un lieu à la fois.","Vétérinaire : visites de simple pesée avec friandises.","Jeux de contrôle : « touche », demi-tour, tapis en pleine ville."],a:"Garde toujours une sortie possible et une muselière dans le sac."},
+{p:["Avec un comportementaliste, choisir un chien calme et stable, jamais au hasard.","Marche en parallèle à grande distance, puis réduite peu à peu.","Muselière et longe longue, aucune présentation face à face.","Séances courtes, fin à la première tension.","Décider avec le professionnel si cette étape a du sens pour ton chien."],a:"Cette étape est facultative : beaucoup de chiens réactifs vivent très bien sans."}];
+PH.push({t:"Phase 6 – Vie quotidienne",w:"Mois 6 à 9",o:"Retrouver des balades normales dans la vraie vie.",ex:["Situations du quotidien, une par une.","Séances d’entretien régulières."],cr:["Croisement d’un chien en laisse sur un trottoir réussi","Terrasse ou marché sans réaction","Visite chez le vétérinaire sans stress"]},{t:"Phase 7 – Rencontres encadrées (facultatif)",w:"Mois 9 et après",o:"Seulement avec un professionnel.",ex:["Marche parallèle avec un chien calme et stable.","Toujours muselière et longe."],cr:["Accord du professionnel obtenu","Marche parallèle calme réussie"]});
+function more(i){var x=PH2[i];if(!x)return"";return"<h4>Étape par étape</h4><ol class=\"st\">"+x.p.map(function(e){return"<li>"+esc(e)+"</li>"}).join("")+"</ol><p class=\"hint\">Astuce : "+esc(x.a)+"</p>"}
+var SK=[
+{t:"Marcher sans tirer",o:"On récompense la laisse molle, on ne corrige jamais. Chaque traction réussie renforce le tirage : le plus important est de ne plus le laisser avancer en tirant.",p:["Équipement : harnais en Y, longe de 2 m, friandises dans la poche.","Salon : friandise à hauteur de ta jambe, côté de ton choix. Il s’y place, « oui », friandise. 10 répétitions.","Salon : 3 pas, « oui », friandise à la jambe. Puis 5 pas, puis 10.","Jardin ou rue calme : même exercice, 20 pas par série, friandise toutes les 3 à 5 foulées.","Règle de l’arbre : la laisse se tend, tu t’arrêtes. Dès qu’elle se détend ou qu’il revient vers toi, « oui » et tu repars.","Signal « vas-y » : pause reniflage autorisée comme récompense. C’est son meilleur salaire.","Allonger : 100 m, puis 300 m, puis lieux plus riches en odeurs."],a:"Pour les balades où tu ne t’entraînes pas, offre-lui une longe de 5 m dans un lieu calme plutôt que de le laisser tirer.",cr:["10 pas à ma hauteur à la maison","100 m en rue calme avec la laisse molle","Laisse molle près de tentations (odeurs, sacs poubelle)"]},
+{t:"Le vol (objets et nourriture)",o:"La gestion d’abord : tout ce qu’il réussit à voler le pousse à recommencer. Ensuite on lui apprend à lâcher et à laisser.",p:["Gestion : ranger plan de travail et poubelles hors de portée. Mettre le linge sale dans un panier fermé ou en hauteur, et fermer la porte de la salle de bains ou de la chambre.","Linge porté : il le vole pour l’odeur et pour l’attention que ça lui vaut. Reste calme, ne crie pas, ne cours pas : fais l’échange.","Lui offrir mieux : un vieux t-shirt à toi, plié dans un panier à lui, qu’il a le droit de garder. Remplace-le tous les jours par un autre porté.","Lui donner des objets autorisés : mâchouilles, Kong, paniers de jouets.","« Échange » : il a un objet sans valeur, tu montres une friandise meilleure, il lâche, tu récompenses. 20 répétitions.","« Lâche » : le mot juste avant l’échange, puis sans friandise visible.","« Laisse » : friandise dans la main fermée, il s’en désintéresse, « oui », récompense avec l’autre main. Puis friandise au sol sous la main, puis découverte.","« Laisse » en marchant : friandise posée au sol que tu contournes avec lui.","Ne jamais lui courir après ni lui arracher l’objet : ça devient un jeu ou le fait garder plus fort."],a:"S’il grogne ou raidit le corps quand tu t’approches de l’objet, arrête et consulte un comportementaliste. S’il avale du tissu (sous-vêtement, chaussette), appelle un vétérinaire même s’il a l’air d’aller bien : il peut y avoir une obstruction, surtout si des vomissements, un ventre dur ou de l’apathie suivent. Même urgence s’il avale du chocolat, du raisin ou du xylitol.",cr:["Échange réussi 9 fois sur 10","« Laisse » fiable sur une friandise au sol","Plus aucun vol réussi depuis 2 semaines grâce à la gestion"]},
+{t:"Rappel à toute épreuve",o:"Un mot unique, toujours payé en jackpot, travaillé sur plusieurs mois.",p:["Choisis un mot neuf, jamais utilisé : par exemple « ici ». On ne l’emploie que pour les rappels réussis.","Salon : dire le mot à 2 m, friandise haut de gamme, 10 répétitions. Même en jouant, en lui tournant le dos, en cachette.","Jardin clos : 5 m, puis plus loin, longe lâche au sol.","Longe de 10 m en lieu calme, distractions faibles (feuille, bruit léger).","Distractions fortes : odeur, personne, nourriture au sol, toujours sur longe.","Jackpot : 5 friandises une à une quand il revient malgré une grande tentation.","Après chaque rappel : friandise, puis « vas-y », il repart. Ne rappelle jamais seulement pour partir ou pour la laisse."],a:"S’il ne vient pas, ne répète pas le mot : approche-toi, fais-le venir doucement avec la longe, et reprends à une difficulté plus faible.",cr:["Rappel 10 fois sur 10 au salon","Rappel en jardin clos avec une distraction","Rappel sur longe de 10 m en lieu calme","Rappel avec une forte odeur ou une personne qui passe"]}];
+function skills(){S.sk=S.sk||{};$("skl").innerHTML=SK.map(function(m,i){var d=m.cr.filter(function(x,j){return S.sk[i+"-"+j]}).length;return"<details><summary>"+esc(m.t)+"<small>"+d+"/"+m.cr.length+" critères validés</small></summary><div class=\"body\"><p style=\"margin:0\">"+esc(m.o)+"</p><h4>Étape par étape</h4><ol class=\"st\">"+m.p.map(function(e){return"<li>"+esc(e)+"</li>"}).join("")+"</ol><p class=\"hint\">Astuce : "+esc(m.a)+"</p><h4>On passe à la suite quand</h4>"+m.cr.map(function(x,j){return'<label class="chk"><input type="checkbox" data-s="'+i+"-"+j+'"'+(S.sk[i+"-"+j]?" checked":"")+"><span>"+esc(x)+"</span></label>"}).join("")+"</div></details>"}).join("");
+[].forEach.call($("skl").querySelectorAll("input"),function(c){c.onchange=function(){if(c.checked){S.sk[c.dataset.s]=1;toast("Bravo, une étape de plus.")}else delete S.sk[c.dataset.s];save();var o=[].map.call($("skl").querySelectorAll("details"),function(x){return x.open});skills();[].forEach.call($("skl").querySelectorAll("details"),function(x,n){x.open=o[n]})}})}
+var GEAR=[
+{g:"Sécurité",c:"rose",i:[
+{n:"Muselière panier Baskerville",w:"Il peut haleter, boire et prendre des friandises. Mesure le museau (longueur et tour) avant d’acheter : des avis sur un beauceron croisé signalent que les tailles conseillées ne sont pas fiables.",p:"Ultra : dès environ 13 € ; Classic : dès environ 11 € ; Ultra taille 6 : environ 22 €",u:"https://www.zoomalia.com/animalerie/museliere-baskerville-ultra-rigide-noir-p-22832.html"},
+{n:"Harnais en Y anti-traction",w:"Répartit la traction sans appuyer sur le cou. Prends un harnais qui laisse les épaules libres.",p:"Julius-K9 K9-Power : environ 30 € ; Ruffwear Front Range : environ 60 à 120 € selon taille et revendeur",u:"https://www.zoomalia.com/animalerie/julius-k9-harnais-k9-power-rouge-p-32503.html"},
+{n:"Longe de 2 m",w:"Nylon ou biothane, si possible à deux mousquetons. Pas de laisse extensible.",p:"Prix non relevé : compare avant d’acheter",u:""}]},
+{g:"Occupation et calme",c:"sage",i:[
+{n:"Kong Classic",w:"À garnir de fromage frais ou de pâtée, puis à congeler. Choisis la taille selon son poids.",p:"Large (13 à 30 kg) : environ 12 € ; XL (27 à 41 kg) : environ 18 €",u:"https://www.zoomalia.com/animalerie/jouet-kong-classic-chien-6-tailles-caoutchouc-moyen-dur-pour-chiens-p-18940.html"},
+{n:"Tapis de léchage",w:"Apaise et occupe, utile avant une sortie ou après une tension. Le moins cher fait le même travail.",p:"Zolia : environ 6 € ; KONG Licks Large : environ 10 € ; LickiMat Slomo : environ 23 €",u:"https://www.zoomalia.com/animalerie/tapis-de-lechage-pour-chien-zolia-p-90135.html"},
+{n:"Tapis de fouille maison",w:"Serviette roulée en spirale avec des croquettes cachées dedans. Il cherche, il se détend.",p:"Gratuit",u:""}]},
+{g:"Récompenses au meilleur prix",c:"sun",i:[
+{n:"Niveau haut (animaux en vue)",w:"Poulet cuit sans sel ni os, fromage en petits cubes, morceaux de saucisse de Francfort. Ce sont des restes de cuisine, donc le moins cher.",p:"Quelques euros pour une semaine de séances",u:""},
+{n:"Niveau moyen (fondations, calme)",w:"Ses croquettes de qualité, comptées sur la ration du jour.",p:"Déjà dans son budget",u:""},
+{n:"À éviter",w:"Oignon, ail, raisin, chocolat, xylitol (édulcorant) : toxiques pour les chiens.",p:"",u:""}]},
+{g:"Jeux gratuits",c:"",i:[
+{n:"« Trouve ! »",w:"Lance 10 croquettes dans l’herbe : il cherche au nez. Le reniflage calme beaucoup.",p:"Gratuit",u:""},
+{n:"Jeu des gobelets",w:"Une friandise sous un des 3 gobelets, il doit trouver lequel.",p:"Gratuit",u:""},
+{n:"Changement de direction",w:"En marchant, tu changes de direction sans prévenir, il te suit, friandise. Il apprend à rester connecté à toi.",p:"Gratuit",u:""},
+{n:"Tapis de calme",w:"Il se couche sur son tapis, tu récompenses la durée : 5 secondes, 30, 2 minutes.",p:"Gratuit",u:""}]}];
+function gear(){$("gearl").innerHTML=GEAR.map(function(g){return'<div class="card '+g.c+'"><h3>'+esc(g.g)+"</h3>"+g.i.map(function(x){return'<div class="gear"><b>'+esc(x.n)+"</b>"+esc(x.w)+(x.p?'<br><span class="pr">'+esc(x.p)+"</span>":"")+(x.u?'<br><a href="'+x.u+'" target="_blank" rel="noopener">Voir le produit</a>':"")+"</div>"}).join("")+"</div>"}).join("")}
+var DF=[["nom","Prénom","text","Maiko"],["race","Race","text","Croisé staffie × beauceron"],["age","Âge","text","6 ans"],["poids","Poids (kg)","number","30"],["cast","Stérilisation","text","Castré"],["vet","Vétérinaire (nom, téléphone)","text",""],["rappel","Prochain rappel de vaccin","date",""],["friand","Friandises préférées","textarea",""],["jouets","Jouets et jeux préférés","textarea",""],["alerte","Ses signaux d’alerte avant une réaction (raideur, regard fixe, halètement…)","textarea",""],["sante","Santé, traitements, allergies","textarea",""],["notes","Autres notes","textarea",""]];
+var TR=["Chiens","Chats","Oiseaux","Chevaux","Vélos et trottinettes","Joggeurs","Enfants","Bruits forts"];
+function dogInfo(){S.dog=S.dog||{};var h="";DF.forEach(function(f){var v=S.dog[f[0]];if(v===undefined)v=f[3];var id="d_"+f[0];h+='<label for="'+id+'">'+esc(f[1])+"</label>"+(f[2]==="textarea"?'<textarea id="'+id+'" rows="2">'+esc(v)+"</textarea>":'<input id="'+id+'" type="'+f[2]+'" value="'+esc(v)+'">')});
+h+='<label>Ce qui le déclenche</label><div class="chips">'+TR.map(function(t,i){return'<label><input type="checkbox" data-t="'+i+'"'+((S.dog.tr||{})[i]?" checked":"")+">"+esc(t)+"</label>"}).join("")+"</div>";$("dogf").innerHTML=h;
+DF.forEach(function(f){var e=$("d_"+f[0]);e.oninput=function(){S.dog[f[0]]=e.value;save()}});
+[].forEach.call($("dogf").querySelectorAll("[data-t]"),function(c){c.onchange=function(){S.dog.tr=S.dog.tr||{};S.dog.tr[c.dataset.t]=c.checked;save()}});
+var L=S.log,l=L[L.length-1];$("dogl").textContent=l?"Dernière séance : "+l.d+" m, réaction "+l.r+".":"Aucune séance notée pour l’instant."}
+var COL=["#8fc9a0","#cfe08a","#e9c53f","#f0a05a","#e58e7f"];
+function journal(){var L=S.log;
+if(!L.length){$("list").innerHTML='<div class="empty">Aucune séance pour l’instant. La première compte le plus.</div>';$("chart").innerHTML='<div class="empty">La courbe apparaît dès 2 séances.</div>';return}
+$("list").innerHTML=L.slice().reverse().map(function(e){var i=L.indexOf(e);return'<div class="entry"><div><b>'+esc(e.d)+" m</b> · "+esc(e.s)+' <span class="badge" style="background:'+COL[e.r]+'">réaction '+e.r+'</span><br><span class="hint">'+esc(e.dt)+(e.n?" · "+esc(e.n):"")+'</span></div><button class="ghost" data-del="'+i+'" aria-label="Supprimer la séance">Suppr.</button></div>'}).join("");
+[].forEach.call($("list").querySelectorAll("[data-del]"),function(b){b.onclick=function(){S.log.splice(+b.dataset.del,1);save();journal();wins()}});
+var P=L.slice(-20);if(P.length<2){$("chart").innerHTML='<div class="empty">La courbe apparaît dès 2 séances.</div>';return}
+var W=320,H=140,m=26,mx=Math.max.apply(null,P.map(function(e){return e.d}))||1,pts=P.map(function(e,i){return[m+i*(W-2*m)/(P.length-1),H-m-(e.d/mx)*(H-2*m),e]});
+$("chart").innerHTML='<svg class="ch" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Courbe de la distance seuil"><line x1="'+m+'" y1="'+(H-m)+'" x2="'+(W-m)+'" y2="'+(H-m)+'" stroke="var(--line)"/><polyline fill="none" stroke="var(--terra)" stroke-width="2.5" points="'+pts.map(function(p){return p[0]+","+p[1]}).join(" ")+'"/>'+pts.map(function(p){return'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+COL[p[2].r]+'" stroke="var(--ink)" stroke-width="1"/>'}).join("")+'<text x="2" y="'+(m+4)+'" font-size="11" fill="var(--mute)">'+mx+' m</text><text x="2" y="'+(H-m+4)+'" font-size="11" fill="var(--mute)">0</text></svg>'}
+function weekN(){var d=new Date(),s=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7)).getTime();return S.log.filter(function(e){return (e.t||0)>=s}).length}
+function stats(){var L=S.log,calm=L.filter(function(e){return e.r<=1}).length,first=L[0]?L[0].d:0,last=L.length?L[L.length-1].d:0,ph=PH.some(function(p,i){return p.cr.every(function(x,j){return S.done[i+"-"+j]})});
+return{n:L.length,calm:calm,w:weekN(),r0:L.some(function(e){return e.r===0}),red:first>0&&L.length>1&&last<=first*0.8,ph:ph}}
+var BD=[["🌱","Première séance",function(s){return s.n>=1}],["🌿","5 séances",function(s){return s.n>=5}],["🌳","20 séances",function(s){return s.n>=20}],["☀️","Réaction 0 obtenue",function(s){return s.r0}],["🌙","10 séances calmes",function(s){return s.calm>=10}],["🌾","Semaine complète (3)",function(s){return s.w>=3}],["🪶","Distance réduite de 20 %",function(s){return s.red}],["🏵️","Phase validée",function(s){return s.ph}]];
+function wins(){var s=stats(),w="";for(var i=0;i<3;i++)w+='<i class="'+(i<s.w?"f":"")+'"></i>';$("week").innerHTML=w;
+$("wtxt").textContent=s.w>=3?"Objectif de la semaine atteint, bravo.":s.w+" séance"+(s.w>1?"s":"")+" sur 3 cette semaine";
+$("s1").textContent=s.n;$("s2").textContent=s.calm;$("s3").textContent=nDone();
+$("bd").innerHTML=BD.map(function(b){return'<div class="'+(b[2](s)?"on":"")+'"><span>'+b[0]+"</span>"+b[1]+"</div>"}).join("")}
+function src(){$("src").innerHTML=SRC.map(function(x){return'<div class="src"><b>'+esc(x.t)+"</b>"+esc(x.n)+(x.u?'<br><a href="'+x.u+'" target="_blank" rel="noopener">Ouvrir la source</a>':"")+"</div>"}).join("")}
+$("add").onclick=function(){var d=parseFloat($("dist").value);if(isNaN(d)||d<0){$("dist").focus();return}
+var r=+$("rea").value,before=stats();
+S.log.push({d:d,r:r,s:$("esp").value,n:$("note").value.trim(),t:Date.now(),dt:new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"short"})});
+var after=stats(),nb=BD.filter(function(b){return b[2](after)&&!b[2](before)})[0];save();$("note").value="";$("dist").value="";journal();dogInfo();backupHint();
+toast(nb?"Nouvelle étape débloquée : "+nb[1]+" !":r<=1?"Belle séance. Ton chien a appris quelque chose aujourd’hui.":"Tu l’as notée, c’est exactement ce qui fait avancer. Prochaine fois, un peu plus loin.")};
+$("resetPrep").onclick=function(){S.prep={};save();prep()};
+function renderAll(){plan();prep();journal();wins();dogInfo();skills();backupHint()}
+$("wipe").onclick=function(){if($("wipe").dataset.c){S=blank();save();$("wipe").textContent="Effacer toute ma progression";delete $("wipe").dataset.c;renderAll()}else{$("wipe").dataset.c=1;$("wipe").textContent="Appuie encore pour confirmer"}};
+
+/* ---- Sauvegarde et restauration ---- */
+function backupHint(){var t=S.lastBackup,n=S.log.length;
+$("lastb").textContent=t?"Dernière sauvegarde : "+new Date(t).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})+".":(n?"Aucune sauvegarde pour l’instant.":"")}
+function fileName(){var d=new Date(),p=function(x){return(x<10?"0":"")+x},nom=((S.dog&&S.dog.nom!==undefined?S.dog.nom:"Maiko")||"chien").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").toLowerCase();
+return"plan-"+nom+"-"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+".json"}
+var DL=null;try{window.claude&&window.claude.use&&window.claude.use("downloads").then(function(d){DL=d},function(){})}catch(e){}
+$("exp").onclick=function(){
+var json=JSON.stringify({app:"plan-chien-reactif",version:1,exportedAt:new Date().toISOString(),data:Object.assign({},S,{lastBackup:Date.now()})},null,1),name=fileName();
+var done=function(){S.lastBackup=Date.now();save();backupHint();toast("Sauvegarde créée : garde ce fichier précieusement.")};
+if(DL){DL.save({filename:name,data:json}).then(done,function(e){if(!e||e.code!=="declined")toast("Impossible d’enregistrer le fichier ici. Ouvre l’app dans un navigateur pour sauvegarder.")});return}
+var blob=new Blob([json],{type:"application/json"});
+try{var f=new File([blob],name,{type:"application/json"});
+if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){navigator.share({files:[f],title:"Sauvegarde Plan chien"}).then(done,function(e){if(e&&e.name!=="AbortError")dl()});return}}catch(e){}
+dl();function dl(){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);done()}};
+var PEND=null;
+$("imp").onclick=function(){$("impf").value="";$("impf").click()};
+$("impf").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();
+r.onload=function(){var o;try{o=JSON.parse(r.result)}catch(e){toast("Ce fichier n’est pas une sauvegarde valide.");return}
+var d=o&&o.data?o.data:o;
+if(!d||typeof d!=="object"||!Array.isArray(d.log)||typeof d.done!=="object"){toast("Ce fichier n’est pas une sauvegarde de Plan chien.");return}
+var cur=S.log.length,pl=function(n){return n+" séance"+(n>1?"s":"")};
+PEND=d;$("askt").textContent="Restaurer cette sauvegarde ("+pl(d.log.length)+") ?"+(cur?" Elle remplacera les données actuelles de cet appareil ("+pl(cur)+").":"");$("ask").hidden=false;$("ok").focus()};
+r.readAsText(f)};
+$("ok").onclick=function(){if(!PEND)return;S=Object.assign(blank(),PEND);PEND=null;$("ask").hidden=true;save();renderAll();toast("Sauvegarde restaurée. Bon retour, Maiko !")};
+$("no").onclick=function(){PEND=null;$("ask").hidden=true};
+
+$("msg").textContent=MSG[Math.floor(Date.now()/864e5)%MSG.length];
+tabs();src();gear();renderAll();var h=location.hash.slice(1);show(TABS.some(function(t){return t[0]===h})?h:"plan");
+window.addEventListener("hashchange",function(){var h=location.hash.slice(1);if(TABS.some(function(t){return t[0]===h}))show(h)});
+
+/* ---- Installation depuis Claude (ordinateur) ---- */
+try{window.claude&&window.claude.use&&window.claude.use("desktop").then(function(d){if(!d||d.fs||!d.install)return;d.install.state().then(function(st){if(st!=="available")return;$("inst").hidden=false;$("inst").onclick=function(){d.install.request().catch(function(){})}})},function(){})}catch(e){}
+/* ---- Hors connexion ---- */
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){try{if(window.top===window)navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}}
+</script>
+</body>
+</html>
