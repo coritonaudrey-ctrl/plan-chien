@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plan chien réactif</title>
-<meta name="claude:search" content="Application de suivi et de motivation pour rééduquer un chien réactif envers les animaux : plan en six phases, checklist de balade, journal avec courbe de distance, objectifs hebdomadaires, badges, messages d’encouragement et sources scientifiques. Exercices laisse, vol et rappel. Carnet de lieux de balade calmes avec itinéraire, avec des suggestions autour de Rouen. Onglets matériel avec prix, jeux et récompenses, et fiche du chien. Sauvegarde et restauration des données. Installable, fonctionne hors connexion. Style boho : arches, sable, terracotta et sauge.">
+<meta name="claude:search" content="Application de suivi et de motivation pour rééduquer un chien réactif envers les animaux : plan en six phases, checklist de balade, journal avec courbe de distance, objectifs hebdomadaires, badges, messages d’encouragement et sources scientifiques. Exercices laisse, vol et rappel. Carnet de lieux de balade calmes avec itinéraire, avec des suggestions autour de Rouen. Onglets matériel avec prix, jeux et récompenses, et fiche du chien. Sauvegarde et restauration des données, avec rappel de sauvegarde. Installable, fonctionne hors connexion. Style boho : arches, sable, terracotta et sauge.">
 <meta name="description" content="Plan de rééducation pour chien réactif : phases, journal, exercices, fiche du chien. Fonctionne hors connexion.">
 <meta name="theme-color" content="#f4eadc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a1f19" media="(prefers-color-scheme: dark)">
@@ -77,6 +77,7 @@ svg.ch{width:100%;height:auto;display:block}
 .src b{display:block}.src a{color:var(--terra);word-break:break-all;font-size:14px}
 .pl{border-top:1px dashed var(--line);padding:12px 0}.pl b{font-size:17px}.pl .tags{margin:4px 0}.pl .tags span{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:10px;margin:2px 4px 2px 0;background:var(--bg);border:1px solid var(--line)}.pl .tags .ok{background:#8fc9a0;border-color:#8fc9a0;color:#2a2a20}.pl .tags .no{background:#e58e7f;border-color:#e58e7f;color:#2a1a10}.pl .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pl .acts a{color:var(--terra);font-size:14px;font-weight:700;padding:6px 4px}
 .backup{display:flex;gap:10px;margin:12px 0 10px}
+.remind{margin:12px max(16px,calc((100% - 688px) / 2)) 0;background:var(--card);border:1.5px solid var(--terra);border-radius:24px 24px 12px 12px;padding:14px 16px 4px}.remind[hidden]{display:none}.remind p{margin:0}.remind .backup{margin:10px 0}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:600px;margin:auto;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:24px 24px 12px 12px;font-family:Fraunces,Georgia,serif;font-style:italic;opacity:0;pointer-events:none;transition:opacity .3s;z-index:5}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -89,6 +90,7 @@ svg.ch{width:100%;height:auto;display:block}
 <p class="sub">Un pas après l’autre, à son rythme.</p>
 </header>
 <div class="today"><div id="msg"></div></div>
+<div class="remind" id="remind" hidden><p id="remindt"></p><div class="backup"><button class="sec" id="rlater">Plus tard</button><button class="main" id="rsave" style="margin:0;flex:1">Sauvegarder</button></div></div>
 <nav role="tablist" id="tabs"></nav>
 <main>
 <section id="plan"><div id="prog"></div><div class="bar"><i id="pbar"></i></div><div id="phases"></div>
@@ -310,7 +312,13 @@ L.forEach(function(x){if(x&&typeof x.n==="string"&&!have[x.n.toLowerCase()]){S.p
 save();places();toast(k?k+" lieu"+(k>1?"x":"")+" ajouté"+(k>1?"s":"")+".":"Ces lieux sont déjà dans ta liste.")};r.readAsText(f)};
 /* ---- Sauvegarde et restauration ---- */
 function backupHint(){var t=S.lastBackup,n=S.log.length;
-$("lastb").textContent=t?"Dernière sauvegarde : "+new Date(t).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})+".":(n?"Aucune sauvegarde pour l’instant.":"")}
+$("lastb").textContent=t?"Dernière sauvegarde : "+new Date(t).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})+".":(n?"Aucune sauvegarde pour l’instant.":"");
+var now=Date.now(),data=n+Object.keys(S.done).length,days=t?Math.floor((now-t)/864e5):0,fresh=S.log.some(function(e){return(e.t||0)>(t||0)});
+var need=data>=3&&(!t||(days>=30&&fresh))&&!((S.snoozeB||0)>now);
+$("remind").hidden=!need;
+if(need)$("remindt").textContent=t?"Ta dernière sauvegarde date de "+days+" jours. Fais-en une nouvelle pour ne pas perdre les progrès de Maiko.":"Tu n’as encore jamais sauvegardé. Une sauvegarde protège ton journal si tu changes de téléphone ou effaces le navigateur."}
+$("rsave").onclick=function(){$("exp").click()};
+$("rlater").onclick=function(){S.snoozeB=Date.now()+7*864e5;save();backupHint();toast("D’accord, je te le rappellerai dans une semaine.")};
 function fileName(){var d=new Date(),p=function(x){return(x<10?"0":"")+x},nom=((S.dog&&S.dog.nom!==undefined?S.dog.nom:"Maiko")||"chien").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").toLowerCase();
 return"plan-"+nom+"-"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+".json"}
 var DL=null;try{window.claude&&window.claude.use&&window.claude.use("downloads").then(function(d){DL=d},function(){})}catch(e){}
