@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fabriquer des codes de déblocage</title>
+<style>
+body{margin:0;background:#f4eadc;color:#4a3426;font:16px/1.55 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:24px 16px}
+h1{color:#c46b49;font:600 26px Georgia,serif}
+label{display:block;font-weight:700;margin:14px 0 4px}
+input,textarea{width:100%;padding:10px;border:1.5px solid #dcc9b0;border-radius:12px;background:#fbf5ea;color:inherit;font:14px ui-monospace,monospace;box-sizing:border-box}
+button{margin-top:12px;padding:12px 20px;border:0;border-radius:999px;background:#c46b49;color:#fff;font-weight:700;cursor:pointer}
+.hint{font-size:14px;color:#7d6454}
+</style>
+</head>
+<body>
+<main>
+<h1>Fabriquer des codes de déblocage</h1>
+<p>Tout se passe dans ce navigateur : rien n’est envoyé sur internet. Les codes ne sont jamais mis dans l’app, seulement leur empreinte.</p>
+<label for="n">Combien de codes ?</label><input id="n" type="number" min="1" max="1000" value="50">
+<button id="go">Fabriquer</button>
+<label for="codes">1. Les codes à donner aux acheteurs (garde ce fichier pour toi, ne le publie pas)</label>
+<textarea id="codes" rows="8" readonly></textarea>
+<button id="dl">Télécharger la liste des codes</button>
+<label for="hash">2. Les empreintes à ajouter dans boutique.js, dans la liste <code>codes</code></label>
+<textarea id="hash" rows="8" readonly></textarea>
+<p class="hint">Ajoute ces lignes à la suite des empreintes déjà présentes (n’efface pas les anciennes, sinon les anciens acheteurs ne pourront plus valider leur code). Puis change VERSION dans sw.js.</p>
+<label for="t">Vérifier un code</label><input id="t" placeholder="CHIEN-XXXX-XXXX"><p class="hint" id="tr"></p>
+</main>
+<script>
+var A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function rnd(n){var b=new Uint32Array(n),s="";crypto.getRandomValues(b);for(var i=0;i<n;i++)s+=A[b[i]%A.length];return s}
+function norm(c){return c.toUpperCase().replace(/[^A-Z0-9]/g,"")}
+function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return[].map.call(new Uint8Array(b),function(x){return(x<16?"0":"")+x.toString(16)}).join("")})}
+document.getElementById("go").onclick=function(){var n=Math.max(1,Math.min(1000,+document.getElementById("n").value||1)),L=[];
+for(var i=0;i<n;i++)L.push("CHIEN-"+rnd(4)+"-"+rnd(4));
+document.getElementById("codes").value=L.join("\n");
+Promise.all(L.map(function(c){return sha(norm(c))})).then(function(H){document.getElementById("hash").value=H.map(function(h){return'    "'+h+'",'}).join("\n")})};
+document.getElementById("dl").onclick=function(){var v=document.getElementById("codes").value;if(!v)return;var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([v+"\n"],{type:"text/plain"}));a.download="codes-plan-chien-"+new Date().toISOString().slice(0,10)+".txt";a.click()};
+document.getElementById("t").oninput=function(){var v=norm(this.value),o=document.getElementById("tr");if(!v){o.textContent="";return}
+sha(v).then(function(h){var ok=(window.BOUTIQUE&&BOUTIQUE.codes||[]).indexOf(h)>=0;o.textContent=ok?"Ce code est accepté par l’app.":"Ce code n’est pas (encore) dans boutique.js."})};
+</script>
+<script src="../boutique.js"></script>
+</body>
+</html>

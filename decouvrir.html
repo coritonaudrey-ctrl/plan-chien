@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan chien réactif : l’app pour rééduquer un chien réactif</title>
+<meta name="description" content="Un plan en 8 phases, un journal avec la courbe de progrès, une checklist de balade et des exercices pas à pas pour aider ton chien réactif. Installable sur téléphone, fonctionne hors connexion.">
+<meta property="og:title" content="Plan chien réactif">
+<meta property="og:description" content="Le plan pas à pas pour des balades plus sereines avec ton chien réactif.">
+<meta property="og:image" content="images/plan.jpg">
+<meta name="theme-color" content="#f4eadc">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<style>
+@font-face{font-family:Fraunces;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/fraunces-600.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/fraunces-italic.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/nunito.woff2) format("woff2")}
+:root{--bg:#f4eadc;--card:#fbf5ea;--ink:#4a3426;--mute:#7d6454;--terra:#c46b49;--sage:#8a9a7b;--sun:#d9a441;--rose:#dfaea6;--line:#dcc9b0;--onT:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0;color:var(--terra);line-height:1.2}
+.w{max-width:960px;margin:auto;padding:0 20px}
+header{text-align:center;padding:40px 0 10px}
+header svg{width:170px}
+h1{font-size:clamp(30px,6vw,46px);margin-top:-4px}
+.lead{font:italic 400 clamp(18px,3vw,22px)/1.45 Fraunces,Georgia,serif;color:var(--mute);max-width:620px;margin:12px auto 0}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:26px 0 8px}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font:700 17px Nunito,system-ui;text-decoration:none;border:2px solid var(--terra)}
+.btn.p{background:var(--terra);color:var(--onT)}.btn.s{color:var(--terra);background:none}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.note{font-size:14px;color:var(--mute);text-align:center}
+section{padding:46px 0 0}
+h2{font-size:clamp(24px,4vw,32px);text-align:center;margin-bottom:22px}
+.shots{display:flex;gap:18px;justify-content:safe center;overflow-x:auto;padding:4px 4px 14px;scroll-snap-type:x mandatory}
+.shots figure{margin:0;flex:0 0 210px;scroll-snap-align:start;text-align:center}
+.shots img{width:210px;height:auto;border-radius:28px;border:6px solid var(--card);box-shadow:0 6px 24px rgba(74,52,38,.15)}
+.shots figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:28px 28px 14px 14px;padding:18px}
+.card h3{font-size:19px;margin-bottom:6px}.card p{margin:0}
+.sun{border-top:6px solid var(--sun)}.rose{border-top:6px solid var(--rose)}.sage{border-top:6px solid var(--sage)}
+.ic{font-size:26px;display:block;margin-bottom:4px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;max-width:760px;margin:auto}
+.price .card{display:flex;flex-direction:column}
+.price ul{padding-left:20px;margin:10px 0 16px;flex:1}
+.price .amt{font:600 38px Fraunces,Georgia,serif;color:var(--terra)}
+.price .amt small{font:400 15px Nunito,system-ui;color:var(--mute)}
+.price .btn{text-align:center}
+.hl{border:2px solid var(--terra)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps li{background:var(--card);border:1.5px dashed var(--line);border-radius:22px 22px 10px 10px;padding:16px 16px 16px 58px;position:relative}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:15px 15px 6px 6px;background:var(--sun);color:#3a2a20;font:600 17px Fraunces,Georgia,serif;text-align:center;line-height:30px}
+details{background:var(--card);border:1.5px solid var(--line);border-radius:22px 22px 12px 12px;margin:0 auto 10px;max-width:760px}
+summary{padding:15px 18px;cursor:pointer;font:600 17px Fraunces,Georgia,serif;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{margin:0;padding:0 18px 16px}
+footer{margin-top:56px;padding:26px 0 40px;border-top:1.5px dashed var(--line);font-size:14px;color:var(--mute);text-align:center}
+footer a{color:var(--terra)}
+#ml{white-space:pre-line;max-width:640px;margin:10px auto 0}
+.buy[hidden]{display:none}
+@media (prefers-color-scheme:dark){:root{--bg:#2a1f19;--card:#372a22;--ink:#f1e4d2;--mute:#c2ad98;--terra:#e08a68;--sage:#a9b898;--sun:#e8b84f;--rose:#d9958c;--line:#54423a;--onT:#2a1f19}}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<svg viewBox="0 0 200 106" role="img" aria-label="Arches"><g fill="none" stroke-width="12" stroke-linecap="round"><path d="M12 100a88 88 0 0 1 176 0" stroke="#dfaea6"/><path d="M30 100a70 70 0 0 1 140 0" stroke="#d9a441"/><path d="M48 100a52 52 0 0 1 104 0" stroke="#c46b49"/><path d="M66 100a34 34 0 0 1 68 0" stroke="#8a9a7b"/></g></svg>
+<h1>Plan chien réactif</h1>
+<p class="lead">Ton chien aboie, tire ou explose à la vue d’un autre animal ? Un plan pas à pas, dans ta poche, pour retrouver des balades plus sereines.</p>
+<div class="cta"><a class="btn p" href="./">Essayer gratuitement</a><a class="btn s buy" hidden data-buy>Version complète · <span data-prix></span></a></div>
+<p class="note">Sans inscription · Fonctionne hors connexion · Tes données restent sur ton téléphone</p>
+</header>
+
+<section>
+<div class="shots" aria-label="Aperçu de l’application">
+<figure><img src="images/plan.jpg" alt="Le plan en phases avec la barre de progression" width="390" height="760" loading="lazy"><figcaption>Un plan en 8 phases</figcaption></figure>
+<figure><img src="images/journal.jpg" alt="La courbe de la distance seuil qui descend au fil des séances" width="390" height="760" loading="lazy"><figcaption>La courbe de tes progrès</figcaption></figure>
+<figure><img src="images/balade.jpg" alt="La checklist avant la balade" width="390" height="760" loading="lazy"><figcaption>La checklist avant de sortir</figcaption></figure>
+<figure><img src="images/succes.jpg" alt="Les séances de la semaine et les étapes débloquées" width="390" height="760" loading="lazy"><figcaption>Des étapes pour garder la motivation</figcaption></figure>
+</div>
+</section>
+
+<section>
+<h2>Tout ce qu’il faut, rien de plus</h2>
+<div class="grid">
+<div class="card sun"><span class="ic">🗺️</span><h3>Un plan clair</h3><p>De la visite vétérinaire aux balades du quotidien : chaque phase dit quoi faire, combien de temps, et quand passer à la suite.</p></div>
+<div class="card sage"><span class="ic">📈</span><h3>Un journal qui motive</h3><p>Note la distance et la réaction en 10 secondes après chaque séance. La courbe te montre les progrès, même les jours difficiles.</p></div>
+<div class="card rose"><span class="ic">🎒</span><h3>Prêt avant de sortir</h3><p>Checklist de balade, déroulé d’une séance en 5 étapes, et quoi faire si ça monte.</p></div>
+<div class="card sage"><span class="ic">🦮</span><h3>Exercices du quotidien</h3><p>Marcher sans tirer, arrêter le vol d’objets, construire un rappel solide : chaque exercice pas à pas.</p></div>
+<div class="card sun"><span class="ic">🌿</span><h3>Carnet de balades calmes</h3><p>Note tes lieux, leur fréquentation et les bonnes heures. L’app te montre les coins les plus adaptés.</p></div>
+<div class="card rose"><span class="ic">🔬</span><h3>Basé sur les études</h3><p>Méthodes positives uniquement, appuyées par des sources citées dans l’app, avec leurs limites expliquées honnêtement.</p></div>
+</div>
+</section>
+
+<section id="prix">
+<h2>Commence gratuitement</h2>
+<div class="price">
+<div class="card"><h3>Essai gratuit</h3><div class="amt">0 €</div>
+<ul><li>Phases 0 à 2 du plan, pas à pas</li><li>Checklist et déroulé de balade</li><li>Journal et courbe de progrès</li><li>Étapes et objectifs de la semaine</li><li>Fiche de ton chien, matériel conseillé</li></ul>
+<a class="btn s" href="./">Ouvrir l’app</a></div>
+<div class="card hl"><h3>Version complète</h3><div class="amt"><span data-prix></span> <small>une fois, à vie</small></div>
+<ul><li>Tout l’essai gratuit</li><li>Phases 3 à 7 : réduire la distance, croiser, généraliser, vie quotidienne</li><li>Exercices : laisse, vol, rappel</li><li>Carnet de balades calmes</li><li>Toutes les mises à jour</li></ul>
+<a class="btn p buy" hidden data-buy>Acheter</a><p class="note buy" data-soon>Bientôt disponible</p></div>
+</div>
+<p class="note" style="margin-top:14px">Après l’achat, tu reçois un code. Ouvre l’app, onglet Savoir, et entre ton code : tout se débloque. Tes séances déjà notées sont conservées.</p>
+</section>
+
+<section>
+<h2>Installée en 1 minute</h2>
+<ol class="steps">
+<li><b>Ouvre l’app</b> sur ton téléphone, depuis ce site.</li>
+<li><b>Installe-la</b> : sur iPhone, Partager puis « Sur l’écran d’accueil » ; sur Android, menu ⋮ puis « Installer ».</li>
+<li><b>Donne le prénom</b> de ton chien et commence la phase 0.</li>
+</ol>
+</section>
+
+<section>
+<h2>Questions fréquentes</h2>
+<details><summary>Est-ce que ça remplace un éducateur ou un vétérinaire ?</summary><p>Non. L’app t’aide à suivre un plan et à garder le rythme, ce qui compte énormément. Elle conseille d’ailleurs de commencer par un bilan vétérinaire, et de consulter un comportementaliste si rien ne bouge ou si ton chien est très puissant.</p></details>
+<details><summary>Ça marche sur iPhone et Android ?</summary><p>Oui, et sur ordinateur. C’est une application web installable : pas besoin de passer par un store, elle se met à jour toute seule.</p></details>
+<details><summary>Faut-il une connexion internet ?</summary><p>Seulement la première fois. Ensuite, elle fonctionne en pleine balade, même sans réseau.</p></details>
+<details><summary>Où vont mes données ?</summary><p>Nulle part : tout reste sur ton appareil. Aucun compte, aucune publicité, aucun suivi. Une sauvegarde en un clic te permet de changer de téléphone.</p></details>
+<details><summary>C’est un abonnement ?</summary><p>Non. Tu paies une seule fois et tu gardes l’accès, mises à jour comprises.</p></details>
+<details><summary>Mon chien réagit aux vélos ou aux humains, pas aux animaux.</summary><p>Le principe (rester sous le seuil, associer le déclencheur à quelque chose de bon, réduire la distance petit à petit) est le même. Le plan est écrit pour les animaux, mais tu peux noter tous les déclencheurs dans la fiche de ton chien.</p></details>
+<details class="buy" hidden data-c><summary>Une question avant d’acheter ?</summary><p>Écris-moi : <a data-mail></a></p></details>
+</section>
+
+<footer>
+<p><a href="./">Ouvrir l’application</a></p>
+<p>Cette application est un outil de suivi et d’information. Elle ne remplace pas l’avis d’un vétérinaire ou d’un professionnel du comportement animal.</p>
+<div id="ml"></div>
+</footer>
+</div>
+<script src="boutique.js"></script>
+<script>
+(function(){var B=window.BOUTIQUE||{};
+[].forEach.call(document.querySelectorAll("[data-prix]"),function(e){e.textContent=B.prix||""});
+if(B.lien){[].forEach.call(document.querySelectorAll("[data-buy]"),function(a){a.href=B.lien;a.rel="noopener";a.hidden=false});[].forEach.call(document.querySelectorAll("[data-soon]"),function(e){e.hidden=true})}
+if(B.contact){var a=document.querySelector("[data-mail]");a.textContent=B.contact;a.href="mailto:"+B.contact;document.querySelector("[data-c]").hidden=false}
+if(B.mentions)document.getElementById("ml").textContent="Mentions légales\n"+B.mentions;
+})();
+</script>
+</body>
+</html>

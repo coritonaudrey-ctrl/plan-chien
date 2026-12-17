@@ -80,6 +80,8 @@ svg.ch{width:100%;height:auto;display:block}
 .remind{margin:12px max(16px,calc((100% - 688px) / 2)) 0;background:var(--card);border:1.5px solid var(--terra);border-radius:24px 24px 12px 12px;padding:14px 16px 4px}.remind[hidden]{display:none}.remind p{margin:0}.remind .backup{margin:10px 0}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:600px;margin:auto;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:24px 24px 12px 12px;font-family:Fraunces,Georgia,serif;font-style:italic;opacity:0;pointer-events:none;transition:opacity .3s;z-index:5}
 #toast.on{opacity:1}
+.lock{text-align:center}.lock .ic{font-size:30px;display:block}.lock .pr{font:600 26px Fraunces,Georgia,serif;color:var(--terra);margin:6px 0 0}.lock ul{text-align:left;padding-left:20px;margin:10px 0}.lock .code{display:flex;gap:8px;margin-top:8px}.lock .code input{flex:1;text-transform:uppercase;letter-spacing:1px}.lock .code button{flex:none}a.main{display:block;text-align:center;text-decoration:none;margin-top:12px;padding:13px;border-radius:999px;background:var(--terra);color:var(--onT);font:700 16px Nunito,system-ui}
+.welcome{max-width:720px;margin:14px auto 0;padding:0 16px}.welcome[hidden]{display:none}.welcome .card{margin:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -90,20 +92,21 @@ svg.ch{width:100%;height:auto;display:block}
 <p class="sub">Un pas après l’autre, à son rythme.</p>
 </header>
 <div class="today"><div id="msg"></div></div>
+<div class="welcome" id="welcome" hidden><div class="card sun"><h3>Bienvenue !</h3><p style="margin:0">Pour commencer, comment s’appelle ton chien ?</p><label for="w_n">Son prénom</label><input id="w_n" type="text" autocomplete="off" placeholder="ex. Pixel"><button class="main" id="w_s">C’est parti</button></div></div>
 <div class="remind" id="remind" hidden><p id="remindt"></p><div class="backup"><button class="sec" id="rlater">Plus tard</button><button class="main" id="rsave" style="margin:0;flex:1">Sauvegarder</button></div></div>
 <nav role="tablist" id="tabs"></nav>
 <main>
 <section id="plan"><div id="prog"></div><div class="bar"><i id="pbar"></i></div><div id="phases"></div>
 <div class="card rose"><h3>Si ça stagne</h3><ul style="padding-left:20px;margin:0"><li><b>Trop près ?</b> Double la distance pendant 3 séances.</li><li><b>Trop de stress cumulé ?</b> Accorde 2 jours de repos sans aucun animal en vue.</li><li><b>Friandise trop banale ?</b> Passe au poulet ou au fromage.</li><li><b>Douleur possible ?</b> Retourne chez le vétérinaire.</li><li><b>Rien ne bouge après 6 semaines ?</b> Consulte un comportementaliste.</li></ul></div></section>
-<section id="skills"><div class="card rose"><h3>À savoir avant de commencer</h3><p style="margin:0">À cause de sa réactivité, le rappel sans longe n’est pas un objectif de sécurité : ne lâche jamais Maiko près d’animaux, même s’il rappelle très bien. Entraîne-le toujours en lieu calme, sans animal en vue.</p></div><div id="skl"></div></section>
+<section id="skills"><div class="card rose"><h3>À savoir avant de commencer</h3><p style="margin:0">À cause de sa réactivité, le rappel sans longe n’est pas un objectif de sécurité : ne lâche jamais <span class="dn">ton chien</span> près d’animaux, même s’il rappelle très bien. Entraîne-le toujours en lieu calme, sans animal en vue.</p></div><div id="skl"></div><div id="sklLock"></div></section>
 <section id="walk">
 <div class="card sun"><h3>Avant chaque balade</h3><div id="prep"></div><button class="ghost" id="resetPrep" style="margin-top:10px">Tout décocher</button></div>
 <div class="card sage"><h3>Une séance, pas à pas (5 à 10 min)</h3>
 <ol style="padding-left:20px;margin:0"><li>Repère l’animal avant lui.</li><li>Reste à la distance où il regarde sans réagir.</li><li>Il regarde, tu dis « oui », il revient vers toi : friandise.</li><li>Après 3 à 5 répétitions calmes, éloigne-toi et fais une pause.</li><li>Termine sur une réussite.</li></ol></div>
 <div class="card rose"><h3>Si ça monte</h3><p style="margin:0">Demi-tour calme et rapide, sans crier ni tirer sur la laisse. Tu étais un peu trop près : note la distance, recommence plus loin la prochaine fois. Ça fait partie du plan.</p></div>
 </section>
-<section id="lieux">
-<div class="card sun"><h3>Le bon lieu pour Maiko</h3><ul style="padding-left:20px;margin:0">
+<section id="lieux"><div id="lieuxLock"></div><div id="lieuxIn">
+<div class="card sun"><h3>Le bon lieu pour <span class="dn">ton chien</span></h3><ul style="padding-left:20px;margin:0">
 <li><b>Vue dégagée</b> : tu repères les animaux de loin, avant lui (champs, larges allées).</li>
 <li><b>Peu de chiens en liberté</b> : évite les parcs à chiens et les « spots » connus des promeneurs.</li>
 <li><b>Heures creuses</b> : tôt le matin, en semaine, à l’heure du repas.</li>
@@ -123,8 +126,9 @@ svg.ch{width:100%;height:auto;display:block}
 <button class="main" id="p_s">Enregistrer le lieu</button></div></details>
 <div class="card"><h3>Mes lieux</h3><div id="pll"></div>
 <p class="hint">Ces lieux restent sur ton téléphone uniquement : ils ne sont pas publiés en ligne. Ils sont inclus dans tes sauvegardes.</p>
-<button class="ghost" id="pimp">Importer une liste de lieux</button><input type="file" id="pimpf" accept=".json,application/json" hidden></div>
-</section>
+<button class="ghost" id="pimp">Importer une liste de lieux</button><input type="file" id="pimpf" accept=".json,application/json" hidden>
+<button class="ghost" id="psug" hidden style="margin-left:6px">Ajouter 10 balades autour de Rouen</button></div>
+</div></section>
 <section id="journal">
 <div class="card sun"><h3>Nouvelle séance</h3>
 <div class="row"><div><label for="dist">Distance seuil (m)</label><input id="dist" type="number" min="0" max="500" inputmode="numeric" placeholder="ex. 25"></div>
@@ -141,7 +145,7 @@ svg.ch{width:100%;height:auto;display:block}
 <div class="stats card"><div><b id="s1">0</b>séances</div><div><b id="s2">0</b>séances calmes</div><div><b id="s3">0</b>critères validés</div></div>
 <div class="card rose"><h3>Mes étapes</h3><div class="bd" id="bd"></div></div>
 </section>
-<section id="gear"><div class="card sage"><h3>Pack de départ</h3><p style="margin:0">Muselière, harnais, Kong et tapis de léchage : à partir d’environ 60 € en prenant les modèles les moins chers ci-dessous, hors longe dont je n’ai pas relevé le prix.</p><p class="hint">Prix relevés sur des boutiques françaises (Zoomalia, Zooplus) lors de ma recherche du 17 décembre 2026. Certaines pages datent de quelques mois : vérifie le prix final avant d’acheter.</p></div><div id="gearl"></div></section>
+<section id="gear"><div class="card sage"><h3>Pack de départ</h3><p style="margin:0">Muselière, harnais, Kong et tapis de léchage : à partir d’environ 60 € en prenant les modèles les moins chers ci-dessous, hors longe (prix non relevé).</p><p class="hint">Prix relevés sur des boutiques françaises (Zoomalia, Zooplus) le 17 décembre 2026. Certaines pages datent de quelques mois : vérifie le prix final avant d’acheter.</p></div><div id="gearl"></div></section>
 <section id="dog"><div class="card sun"><h3>Fiche de mon chien</h3><p class="hint" id="dogl"></p><div id="dogf"></div><p class="hint">Tout s’enregistre automatiquement sur cet appareil. Pense à faire une sauvegarde de temps en temps (onglet Savoir, « Mes données »).</p></div></section>
 <section id="know">
 <div class="card sun"><h3>Les 5 règles qui comptent</h3><ul style="padding-left:20px;margin:0">
@@ -154,10 +158,11 @@ svg.ch{width:100%;height:auto;display:block}
 <li>Muselière panier habituée en positif, harnais ajusté, longe de 2 m (pas d’extensible).</li>
 <li>Jamais de contact « pour qu’ils se disent bonjour ».</li>
 <li>Chien en liberté qui approche : place-toi entre eux, change de direction.</li></ul></div>
-<div class="card sage"><h3>Quand consulter</h3><p style="margin:0">Bilan vétérinaire d’abord (douleur, dents, thyroïde). Puis un vétérinaire comportementaliste ou un éducateur certifié en méthodes positives : pour un chien de cette force, il adaptera le plan et jugera si un traitement prescrit peut aider.</p></div>
+<div class="card sage"><h3>Quand consulter</h3><p style="margin:0">Bilan vétérinaire d’abord (douleur, dents, thyroïde). Puis un vétérinaire comportementaliste ou un éducateur certifié en méthodes positives : surtout pour un chien grand ou puissant, il adaptera le plan et jugera si un traitement prescrit peut aider.</p><p class="hint" style="margin:8px 0 0">Cette application est un outil de suivi et d’information : elle ne remplace pas l’avis d’un vétérinaire ou d’un professionnel du comportement.</p></div>
 <div class="card"><h3>Sources</h3><div id="src"></div>
 <p class="hint">Limites : la plupart de ces études reposent sur des questionnaires de propriétaires ; elles montrent des liens, pas des preuves absolues. Le sevrage précoce augmente le risque, il ne condamne pas ton chien.</p></div>
-<div class="card sun" id="data"><h3>Mes données</h3><p style="margin:0">Tout est enregistré sur cet appareil, rien n’est envoyé sur internet. Une sauvegarde est un petit fichier qui contient ton journal, tes critères validés et la fiche de Maiko : garde-la dans tes fichiers, ton cloud ou envoie-la-toi par mail.</p>
+<div class="card" id="acc"></div>
+<div class="card sun" id="data"><h3>Mes données</h3><p style="margin:0">Tout est enregistré sur cet appareil, rien n’est envoyé sur internet. Une sauvegarde est un petit fichier qui contient ton journal, tes critères validés et la fiche de <span class="dn">ton chien</span> : garde-la dans tes fichiers, ton cloud ou envoie-la-toi par mail.</p>
 <div class="backup"><button class="sec" id="exp">Sauvegarder</button><button class="sec" id="imp">Restaurer</button></div>
 <div id="ask" hidden style="background:var(--bg);border-radius:20px 20px 10px 10px;padding:12px;margin-bottom:12px"><p id="askt" style="margin:0 0 10px"></p><div class="backup" style="margin:0"><button class="sec" id="no">Annuler</button><button class="main" id="ok" style="margin:0;flex:1">Restaurer</button></div></div>
 <input type="file" id="impf" accept=".json,application/json" hidden>
@@ -167,6 +172,7 @@ svg.ch{width:100%;height:auto;display:block}
 </section>
 </main>
 <div id="toast" role="status"></div>
+<script src="boutique.js"></script>
 <script>
 var PH=[
 {t:"Phase 0 – Bilan et sécurité",w:"Semaines 1 à 2",o:"Écarter une cause médicale, équiper ton chien, repérer les déclencheurs.",
@@ -194,22 +200,32 @@ var SRC=[
 {t:"Pierantoni L., Albertini M., Pirrone F. (2011). Prevalence of owner-reported behaviours in dogs separated from the litter at two different ages. Veterinary Record, 169, 468.",n:"140 chiens adultes : une séparation à 30-40 jours est liée à plus de problèmes de comportement qu’à 60 jours (questionnaire de propriétaires).",u:"https://pubmed.ncbi.nlm.nih.gov/21865608/"},
 {t:"VCA Animal Hospitals. Desensitization and counterconditioning.",n:"Principe : exposition progressive sous le seuil, associée à une récompense. Séances au moins 2 fois par semaine, ajout possible de médicaments par un vétérinaire comportementaliste.",u:"https://vcahospitals.com/know-your-pet/dog-behavior-and-training/desensitization-and-counterconditioning"},
 {t:"Animals (2019), 9(10), 767. Four-week desensitization and counter-conditioning program in companion dogs.",n:"Effet modeste sur 4 semaines, 44 % des propriétaires n’ont pas suivi le programme : la régularité compte, des programmes longs et individualisés sont à explorer.",u:"https://www.mdpi.com/2076-2615/9/10/767/htm"},
-{t:"AVSAB (American Veterinary Society of Animal Behavior), position statement sur le dressage.",n:"Citée dans un article d’Undark : aucune preuve que l’aversif soit nécessaire au dressage ou à la rééducation. Je n’ai pas ouvert le texte original.",u:""},
-{t:"McDevitt L., Control Unleashed (LAT) ; Stewart G., Behavior Adjustment Training 2.0 (BAT).",n:"Livres de praticiennes à l’origine de ces exercices. Je n’ai pas trouvé d’étude contrôlée à citer pour eux : ils reposent sur la pratique clinique.",u:""}];
+{t:"AVSAB (American Veterinary Society of Animal Behavior), position statement sur le dressage.",n:"Citée dans un article d’Undark : aucune preuve que l’aversif soit nécessaire au dressage ou à la rééducation. Texte original non consulté.",u:""},
+{t:"McDevitt L., Control Unleashed (LAT) ; Stewart G., Behavior Adjustment Training 2.0 (BAT).",n:"Livres de praticiennes à l’origine de ces exercices. Pas d’étude contrôlée trouvée à leur sujet : ils reposent sur la pratique clinique.",u:""}];
 var MSG=["Aujourd’hui, une séance courte suffit.","Chaque regard vers toi est une victoire.","Reculer d’un pas, c’est avancer intelligemment.","Ton chien apprend à son rythme, et toi aussi.","Une mauvaise séance n’efface pas les bonnes.","La régularité compte plus que la durée.","Tu fais partie de ceux qui ne lâchent pas."];
 function blank(){return{done:{},prep:{},log:[],bd:{},dog:{},sk:{},places:[]}}
 var S=blank();
 try{var raw=localStorage.getItem("chien-v1");if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
 function save(){try{localStorage.setItem("chien-v1",JSON.stringify(S))}catch(e){}}
+/* ---- Version 2 : app vendable. Les appareils déjà utilisés gardent leurs données et tout le contenu. ---- */
+function migrate(){if(S.v2)return;var old=S.seedRouen||S.log.length||Object.keys(S.done).length||Object.keys(S.dog||{}).length;
+if(old){S.pro=1;S.dog=S.dog||{};[["nom","Maiko"],["race","Croisé staffie × beauceron"],["age","6 ans"],["poids","30"],["cast","Castré"]].forEach(function(k){if(S.dog[k[0]]===undefined)S.dog[k[0]]=k[1]});S.named=1}
+S.v2=1;save()}
+migrate();
+var B=window.BOUTIQUE||{prix:"",lien:"",contact:"",codes:[]},FREE=3;
+function dn(){var n=S.dog&&S.dog.nom;return n&&String(n).trim()?String(n).trim():"ton chien"}
+function names(){[].forEach.call(document.querySelectorAll(".dn"),function(e){e.textContent=dn()})}
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var TABS=[["plan","Plan"],["skills","Exercices"],["walk","Balade"],["lieux","Lieux"],["journal","Journal"],["wins","Succès"],["gear","Matériel"],["dog","Mon chien"],["know","Savoir"]];
-function tabs(){var n=$("tabs");n.innerHTML="";TABS.forEach(function(t){var b=document.createElement("button");b.textContent=t[1];b.setAttribute("role","tab");b.dataset.t=t[0];b.onclick=function(){show(t[0])};n.appendChild(b)})}
+var LOCKED={skills:1,lieux:1};
+function tabs(){var n=$("tabs");n.innerHTML="";TABS.forEach(function(t){var b=document.createElement("button");b.textContent=t[1]+(!S.pro&&LOCKED[t[0]]?" 🔒":"");b.setAttribute("role","tab");b.dataset.t=t[0];b.onclick=function(){show(t[0])};n.appendChild(b)})}
 function show(id){TABS.forEach(function(t){$(t[0]).classList.toggle("on",t[0]===id)});[].forEach.call($("tabs").children,function(b){b.setAttribute("aria-selected",b.dataset.t===id)});history.replaceState(null,"","#"+id);if(id==="wins")wins()}
 var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},4000)}
 function nDone(){return Object.keys(S.done).length}
 function plan(){var tot=0,ok=0,h="";PH.forEach(function(p,i){var c="";p.cr.forEach(function(x,j){var k=i+"-"+j;tot++;if(S.done[k])ok++;c+='<label class="chk"><input type="checkbox" data-k="'+k+'"'+(S.done[k]?" checked":"")+'><span>'+esc(x)+"</span></label>"});
 var d=p.cr.filter(function(x,j){return S.done[i+"-"+j]}).length;
+if(i>=FREE&&!S.pro){h+="<details><summary>🔒 "+esc(p.t)+"<small>"+esc(p.w)+" · version complète</small></summary><div class=\"body\"><p style=\"margin:0\">"+esc(p.o)+"</p><p class=\"hint\">Le pas-à-pas, les exercices et les critères de cette phase font partie de la version complète.</p><button class=\"sec\" data-go=\"acc\" style=\"width:100%\">Voir la version complète</button></div></details>";return}
 h+="<details"+(i===0?" open":"")+"><summary>"+esc(p.t)+"<small>"+esc(p.w)+" · "+d+"/"+p.cr.length+" critères validés</small></summary><div class=\"body\"><p style=\"margin:0\">"+esc(p.o)+"</p><h4>Exercices</h4><ul>"+p.ex.map(function(e){return"<li>"+esc(e)+"</li>"}).join("")+"</ul>"+more(i)+"<h4>On passe à la suite quand</h4>"+c+"</div></details>"});
 $("phases").innerHTML=h;$("prog").innerHTML="<b>"+ok+" sur "+tot+"</b> critères validés";$("pbar").style.width=(tot?ok/tot*100:0)+"%";
 [].forEach.call($("phases").querySelectorAll("input"),function(i){i.onchange=function(){if(i.checked){S.done[i.dataset.k]=1;toast("Bravo, un critère de plus validé.")}else delete S.done[i.dataset.k];save();var o=[].map.call($("phases").querySelectorAll("details"),function(x){return x.open});plan();[].forEach.call($("phases").querySelectorAll("details"),function(x,n){x.open=o[n]})}})}
@@ -230,11 +246,11 @@ var SK=[
 {t:"Marcher sans tirer",o:"On récompense la laisse molle, on ne corrige jamais. Chaque traction réussie renforce le tirage : le plus important est de ne plus le laisser avancer en tirant.",p:["Équipement : harnais en Y, longe de 2 m, friandises dans la poche.","Salon : friandise à hauteur de ta jambe, côté de ton choix. Il s’y place, « oui », friandise. 10 répétitions.","Salon : 3 pas, « oui », friandise à la jambe. Puis 5 pas, puis 10.","Jardin ou rue calme : même exercice, 20 pas par série, friandise toutes les 3 à 5 foulées.","Règle de l’arbre : la laisse se tend, tu t’arrêtes. Dès qu’elle se détend ou qu’il revient vers toi, « oui » et tu repars.","Signal « vas-y » : pause reniflage autorisée comme récompense. C’est son meilleur salaire.","Allonger : 100 m, puis 300 m, puis lieux plus riches en odeurs."],a:"Pour les balades où tu ne t’entraînes pas, offre-lui une longe de 5 m dans un lieu calme plutôt que de le laisser tirer.",cr:["10 pas à ma hauteur à la maison","100 m en rue calme avec la laisse molle","Laisse molle près de tentations (odeurs, sacs poubelle)"]},
 {t:"Le vol (objets et nourriture)",o:"La gestion d’abord : tout ce qu’il réussit à voler le pousse à recommencer. Ensuite on lui apprend à lâcher et à laisser.",p:["Gestion : ranger plan de travail et poubelles hors de portée. Mettre le linge sale dans un panier fermé ou en hauteur, et fermer la porte de la salle de bains ou de la chambre.","Linge porté : il le vole pour l’odeur et pour l’attention que ça lui vaut. Reste calme, ne crie pas, ne cours pas : fais l’échange.","Lui offrir mieux : un vieux t-shirt à toi, plié dans un panier à lui, qu’il a le droit de garder. Remplace-le tous les jours par un autre porté.","Lui donner des objets autorisés : mâchouilles, Kong, paniers de jouets.","« Échange » : il a un objet sans valeur, tu montres une friandise meilleure, il lâche, tu récompenses. 20 répétitions.","« Lâche » : le mot juste avant l’échange, puis sans friandise visible.","« Laisse » : friandise dans la main fermée, il s’en désintéresse, « oui », récompense avec l’autre main. Puis friandise au sol sous la main, puis découverte.","« Laisse » en marchant : friandise posée au sol que tu contournes avec lui.","Ne jamais lui courir après ni lui arracher l’objet : ça devient un jeu ou le fait garder plus fort."],a:"S’il grogne ou raidit le corps quand tu t’approches de l’objet, arrête et consulte un comportementaliste. S’il avale du tissu (sous-vêtement, chaussette), appelle un vétérinaire même s’il a l’air d’aller bien : il peut y avoir une obstruction, surtout si des vomissements, un ventre dur ou de l’apathie suivent. Même urgence s’il avale du chocolat, du raisin ou du xylitol.",cr:["Échange réussi 9 fois sur 10","« Laisse » fiable sur une friandise au sol","Plus aucun vol réussi depuis 2 semaines grâce à la gestion"]},
 {t:"Rappel à toute épreuve",o:"Un mot unique, toujours payé en jackpot, travaillé sur plusieurs mois.",p:["Choisis un mot neuf, jamais utilisé : par exemple « ici ». On ne l’emploie que pour les rappels réussis.","Salon : dire le mot à 2 m, friandise haut de gamme, 10 répétitions. Même en jouant, en lui tournant le dos, en cachette.","Jardin clos : 5 m, puis plus loin, longe lâche au sol.","Longe de 10 m en lieu calme, distractions faibles (feuille, bruit léger).","Distractions fortes : odeur, personne, nourriture au sol, toujours sur longe.","Jackpot : 5 friandises une à une quand il revient malgré une grande tentation.","Après chaque rappel : friandise, puis « vas-y », il repart. Ne rappelle jamais seulement pour partir ou pour la laisse."],a:"S’il ne vient pas, ne répète pas le mot : approche-toi, fais-le venir doucement avec la longe, et reprends à une difficulté plus faible.",cr:["Rappel 10 fois sur 10 au salon","Rappel en jardin clos avec une distraction","Rappel sur longe de 10 m en lieu calme","Rappel avec une forte odeur ou une personne qui passe"]}];
-function skills(){S.sk=S.sk||{};$("skl").innerHTML=SK.map(function(m,i){var d=m.cr.filter(function(x,j){return S.sk[i+"-"+j]}).length;return"<details><summary>"+esc(m.t)+"<small>"+d+"/"+m.cr.length+" critères validés</small></summary><div class=\"body\"><p style=\"margin:0\">"+esc(m.o)+"</p><h4>Étape par étape</h4><ol class=\"st\">"+m.p.map(function(e){return"<li>"+esc(e)+"</li>"}).join("")+"</ol><p class=\"hint\">Astuce : "+esc(m.a)+"</p><h4>On passe à la suite quand</h4>"+m.cr.map(function(x,j){return'<label class="chk"><input type="checkbox" data-s="'+i+"-"+j+'"'+(S.sk[i+"-"+j]?" checked":"")+"><span>"+esc(x)+"</span></label>"}).join("")+"</div></details>"}).join("");
+function skills(){S.sk=S.sk||{};$("sklLock").innerHTML=S.pro?"":lockCard("Les exercices du quotidien",["Marcher sans tirer, pas à pas","Stopper le vol d’objets et de nourriture","Un rappel à toute épreuve","Des critères à cocher pour savoir quand passer à la suite"]);if(!S.pro){$("skl").innerHTML="";return}$("skl").innerHTML=SK.map(function(m,i){var d=m.cr.filter(function(x,j){return S.sk[i+"-"+j]}).length;return"<details><summary>"+esc(m.t)+"<small>"+d+"/"+m.cr.length+" critères validés</small></summary><div class=\"body\"><p style=\"margin:0\">"+esc(m.o)+"</p><h4>Étape par étape</h4><ol class=\"st\">"+m.p.map(function(e){return"<li>"+esc(e)+"</li>"}).join("")+"</ol><p class=\"hint\">Astuce : "+esc(m.a)+"</p><h4>On passe à la suite quand</h4>"+m.cr.map(function(x,j){return'<label class="chk"><input type="checkbox" data-s="'+i+"-"+j+'"'+(S.sk[i+"-"+j]?" checked":"")+"><span>"+esc(x)+"</span></label>"}).join("")+"</div></details>"}).join("");
 [].forEach.call($("skl").querySelectorAll("input"),function(c){c.onchange=function(){if(c.checked){S.sk[c.dataset.s]=1;toast("Bravo, une étape de plus.")}else delete S.sk[c.dataset.s];save();var o=[].map.call($("skl").querySelectorAll("details"),function(x){return x.open});skills();[].forEach.call($("skl").querySelectorAll("details"),function(x,n){x.open=o[n]})}})}
 var GEAR=[
 {g:"Sécurité",c:"rose",i:[
-{n:"Muselière panier Baskerville",w:"Il peut haleter, boire et prendre des friandises. Mesure le museau (longueur et tour) avant d’acheter : des avis sur un beauceron croisé signalent que les tailles conseillées ne sont pas fiables.",p:"Ultra : dès environ 13 € ; Classic : dès environ 11 € ; Ultra taille 6 : environ 22 €",u:"https://www.zoomalia.com/animalerie/museliere-baskerville-ultra-rigide-noir-p-22832.html"},
+{n:"Muselière panier Baskerville",w:"Il peut haleter, boire et prendre des friandises. Mesure le museau (longueur et tour) avant d’acheter : des avis de propriétaires signalent que les tailles conseillées ne sont pas toujours fiables, surtout pour les croisés.",p:"Ultra : dès environ 13 € ; Classic : dès environ 11 € ; Ultra taille 6 : environ 22 €",u:"https://www.zoomalia.com/animalerie/museliere-baskerville-ultra-rigide-noir-p-22832.html"},
 {n:"Harnais en Y anti-traction",w:"Répartit la traction sans appuyer sur le cou. Prends un harnais qui laisse les épaules libres.",p:"Julius-K9 K9-Power : environ 30 € ; Ruffwear Front Range : environ 60 à 120 € selon taille et revendeur",u:"https://www.zoomalia.com/animalerie/julius-k9-harnais-k9-power-rouge-p-32503.html"},
 {n:"Longe de 2 m",w:"Nylon ou biothane, si possible à deux mousquetons. Pas de laisse extensible.",p:"Prix non relevé : compare avant d’acheter",u:""}]},
 {g:"Occupation et calme",c:"sage",i:[
@@ -251,11 +267,11 @@ var GEAR=[
 {n:"Changement de direction",w:"En marchant, tu changes de direction sans prévenir, il te suit, friandise. Il apprend à rester connecté à toi.",p:"Gratuit",u:""},
 {n:"Tapis de calme",w:"Il se couche sur son tapis, tu récompenses la durée : 5 secondes, 30, 2 minutes.",p:"Gratuit",u:""}]}];
 function gear(){$("gearl").innerHTML=GEAR.map(function(g){return'<div class="card '+g.c+'"><h3>'+esc(g.g)+"</h3>"+g.i.map(function(x){return'<div class="gear"><b>'+esc(x.n)+"</b>"+esc(x.w)+(x.p?'<br><span class="pr">'+esc(x.p)+"</span>":"")+(x.u?'<br><a href="'+x.u+'" target="_blank" rel="noopener">Voir le produit</a>':"")+"</div>"}).join("")+"</div>"}).join("")}
-var DF=[["nom","Prénom","text","Maiko"],["race","Race","text","Croisé staffie × beauceron"],["age","Âge","text","6 ans"],["poids","Poids (kg)","number","30"],["cast","Stérilisation","text","Castré"],["vet","Vétérinaire (nom, téléphone)","text",""],["rappel","Prochain rappel de vaccin","date",""],["friand","Friandises préférées","textarea",""],["jouets","Jouets et jeux préférés","textarea",""],["alerte","Ses signaux d’alerte avant une réaction (raideur, regard fixe, halètement…)","textarea",""],["sante","Santé, traitements, allergies","textarea",""],["notes","Autres notes","textarea",""]];
+var DF=[["nom","Prénom","text",""],["race","Race","text",""],["age","Âge","text",""],["poids","Poids (kg)","number",""],["cast","Stérilisation","text",""],["vet","Vétérinaire (nom, téléphone)","text",""],["rappel","Prochain rappel de vaccin","date",""],["friand","Friandises préférées","textarea",""],["jouets","Jouets et jeux préférés","textarea",""],["alerte","Ses signaux d’alerte avant une réaction (raideur, regard fixe, halètement…)","textarea",""],["sante","Santé, traitements, allergies","textarea",""],["notes","Autres notes","textarea",""]];
 var TR=["Chiens","Chats","Oiseaux","Chevaux","Vélos et trottinettes","Joggeurs","Enfants","Bruits forts"];
 function dogInfo(){S.dog=S.dog||{};var h="";DF.forEach(function(f){var v=S.dog[f[0]];if(v===undefined)v=f[3];var id="d_"+f[0];h+='<label for="'+id+'">'+esc(f[1])+"</label>"+(f[2]==="textarea"?'<textarea id="'+id+'" rows="2">'+esc(v)+"</textarea>":'<input id="'+id+'" type="'+f[2]+'" value="'+esc(v)+'">')});
 h+='<label>Ce qui le déclenche</label><div class="chips">'+TR.map(function(t,i){return'<label><input type="checkbox" data-t="'+i+'"'+((S.dog.tr||{})[i]?" checked":"")+">"+esc(t)+"</label>"}).join("")+"</div>";$("dogf").innerHTML=h;
-DF.forEach(function(f){var e=$("d_"+f[0]);e.oninput=function(){S.dog[f[0]]=e.value;save()}});
+DF.forEach(function(f){var e=$("d_"+f[0]);e.oninput=function(){S.dog[f[0]]=e.value;save();if(f[0]==="nom")names()}});
 [].forEach.call($("dogf").querySelectorAll("[data-t]"),function(c){c.onchange=function(){S.dog.tr=S.dog.tr||{};S.dog.tr[c.dataset.t]=c.checked;save()}});
 var L=S.log,l=L[L.length-1];$("dogl").textContent=l?"Dernière séance : "+l.d+" m, réaction "+l.r+".":"Aucune séance notée pour l’instant."}
 var COL=["#8fc9a0","#cfe08a","#e9c53f","#f0a05a","#e58e7f"];
@@ -281,23 +297,23 @@ S.log.push({d:d,r:r,s:$("esp").value,n:$("note").value.trim(),t:Date.now(),dt:ne
 var after=stats(),nb=BD.filter(function(b){return b[2](after)&&!b[2](before)})[0];save();$("note").value="";$("dist").value="";journal();dogInfo();backupHint();
 toast(nb?"Nouvelle étape débloquée : "+nb[1]+" !":r<=1?"Belle séance. Ton chien a appris quelque chose aujourd’hui.":"Tu l’as notée, c’est exactement ce qui fait avancer. Prochaine fois, un peu plus loin.")};
 $("resetPrep").onclick=function(){S.prep={};save();prep()};
-function renderAll(){seedPlaces();places();plan();prep();journal();wins();dogInfo();skills();backupHint()}
+function renderAll(){names();tabs();var h=location.hash.slice(1);[].forEach.call($("tabs").children,function(b){b.setAttribute("aria-selected",b.dataset.t===h)});gate();places();plan();prep();journal();wins();dogInfo();skills();backupHint();welcome()}
 $("wipe").onclick=function(){if($("wipe").dataset.c){S=blank();save();$("wipe").textContent="Effacer toute ma progression";delete $("wipe").dataset.c;renderAll()}else{$("wipe").dataset.c=1;$("wipe").textContent="Appuie encore pour confirmer"}};
 
 
 /* ---- Lieux de balade ---- */
 var SUG=[{"n": "Forêt Verte, partie nord (Les Cotrets)", "t": "Forêt", "d": "", "c": 0, "v": 1, "h": "Tôt le matin en semaine", "a": "Parking de la Bretèque, Houppeville", "o": "Partie décrite comme peu fréquentée par des randonneurs. Passages parfois très boueux, pas de réseau au départ. À vérifier sur place : fréquentation réelle et chasse en saison (panneaux à l'entrée)."}, {"n": "Forêt de Roumare, grandes allées (Val-de-la-Haye)", "t": "Forêt", "d": "", "c": 1, "v": 0, "h": "Tôt le matin en semaine", "a": "Forêt domaniale de Roumare, Val-de-la-Haye", "o": "Avis de randonneurs : très larges allées, forêt calme, praticable sous la pluie. Balisage parfois perdu, réseau faible. Évite le secteur du parc animalier et de l'arboretum (familles le week-end, sangliers derrière une clôture)."}, {"n": "Plateau est par Boos et Belbeuf", "t": "Champs, chemin agricole", "d": "", "c": 1, "v": 0, "h": "En semaine, hors week-end", "a": "Cimetière de Franqueville-Saint-Pierre", "o": "Tour du plateau par champs et bois : beaucoup de vue dégagée pour repérer les animaux de loin. Pas besoin de faire toute la boucle : quelques centaines de mètres de chemin agricole suffisent pour une séance."}, {"n": "Campagne Quévreville – Boos", "t": "Champs, chemin agricole", "d": "", "c": 0, "v": 0, "h": "Tôt le matin", "a": "Église de Boos", "o": "Boucle d'environ 12 km dans la campagne avec une courte partie en forêt. Fais-en seulement un morceau. Attention aux fermes avec chiens et aux pâtures : note-les ici après le premier passage."}, {"n": "Campagne nord : Bosc-Guérard, Montville", "t": "Champs, chemin agricole", "d": "", "c": 0, "v": 0, "h": "En semaine", "a": "Bosc-Guérard-Saint-Adrien", "o": "Randonnée de campagne aux portes de Rouen, champs et villages. À repérer une première fois sans chercher à faire une séance."}, {"n": "Forêt de La Londe-Rouvray", "t": "Forêt", "d": "", "c": 1, "v": 1, "h": "Tôt le matin en semaine", "a": "Forêt domaniale de La Londe-Rouvray", "o": "Grande forêt domaniale au sud de Rouen, chemins de terre et mares. Proche de l'agglomération : sans doute plus de promeneurs avec chiens le week-end. À tester d'abord tôt en semaine."}, {"n": "Forêt du Madrillet, Rond de Montmorency", "t": "Forêt", "d": "Près de la gare de Saint-Étienne", "c": 1, "v": 1, "h": "Tôt le matin en semaine", "a": "Rond de Montmorency, forêt du Madrillet, Saint-Étienne-du-Rouvray", "o": "Le chemin principal est très fréquenté par les vélos et les coureurs : prends les sentiers parallèles dans le bois. Des avis signalent des motos et quads bruyants, à surveiller."}, {"n": "Circuit de la Maison des forêts", "t": "Forêt", "d": "Près de la gare de Saint-Étienne", "c": 1, "v": 1, "h": "En semaine, hors animations", "a": "Maison des forêts, Saint-Étienne-du-Rouvray", "o": "Un randonneur la décrit comme une balade très tranquille avec son chien, chemin bien balisé. Départ signalé en travaux par un visiteur : vérifie avant d'y aller. Évite les jours d'animation (familles, enfants)."}, {"n": "Bois du Val-l'Abbé et passerelle d'Oissel", "t": "Forêt", "d": "Près de la gare de Saint-Étienne", "c": 1, "v": 1, "h": "Tôt le matin", "a": "Parking du Val-l'Abbé, Saint-Étienne-du-Rouvray", "o": "Parcours facile selon les avis. La passerelle est un passage étroit où on ne peut pas s'écarter : ne la prends pas tant que les croisements rapprochés ne sont pas validés (phase 4), fais demi-tour avant."}, {"n": "Boucle verte de Saint-Étienne-du-Rouvray", "t": "Parc", "d": "Près de la gare de Saint-Étienne", "c": 2, "v": 1, "h": "Tôt le matin uniquement", "a": "Parking du Val-l'Abbé, Saint-Étienne-du-Rouvray", "o": "Circuit de la mairie à travers les espaces verts de la ville : pratique et proche, mais parcs urbains, donc sans doute beaucoup de chiens. À garder pour plus tard dans le plan, ou à des heures très creuses."}];
-function seedPlaces(){S.places=S.places||[];if(S.seedRouen)return;var have={};S.places.forEach(function(x){have[(x.n||"").toLowerCase()]=1});SUG.forEach(function(x){if(!have[x.n.toLowerCase()])S.places.push(Object.assign({},x))});S.seedRouen=1;save()}
+function seedPlaces(){S.places=S.places||[];var have={};S.places.forEach(function(x){have[(x.n||"").toLowerCase()]=1});SUG.forEach(function(x){if(!have[x.n.toLowerCase()])S.places.push(Object.assign({},x))});S.seedRouen=1;save()}
 var CH=["Rarement des chiens","Parfois des chiens","Souvent des chiens"],VU=["Vue dégagée","Vue moyenne","Vue fermée"],AV={ok:"Testé : bien",moy:"Testé : moyen",non:"À éviter"};
 function score(x){return(2-(+x.c||0))+(2-(+x.v||0))}
 function places(){S.places=S.places||[];var L=S.places.map(function(x,i){return[x,i]});
 L.sort(function(a,b){var r=function(x){return x.av==="non"?-10:x.av==="ok"?3:x.av==="moy"?1:0};return(r(b[0])+score(b[0]))-(r(a[0])+score(a[0]))});
 $("plf").open=!S.places.length&&!$("p_i").value?true:$("plf").open;
 $("pll").innerHTML=L.length?L.map(function(e){var x=e[0],i=e[1],sc=score(x),q=encodeURIComponent(x.a||x.n);
-return'<div class="pl"><b>'+esc(x.n)+'</b><div class="tags">'+(x.av?'<span class="'+(x.av==="ok"?"ok":x.av==="non"?"no":"")+'">'+AV[x.av]+(x.last?" · "+esc(x.last):"")+"</span>":"")+(sc>=3&&x.av!=="non"?'<span class="ok">Idéal pour Maiko</span>':"")+"<span>"+esc(x.t)+"</span>"+(x.d?"<span>"+esc(x.d)+"</span>":"")+"<span>"+CH[+x.c||0]+"</span><span>"+VU[+x.v||0]+"</span></div>"+
+return'<div class="pl"><b>'+esc(x.n)+'</b><div class="tags">'+(x.av?'<span class="'+(x.av==="ok"?"ok":x.av==="non"?"no":"")+'">'+AV[x.av]+(x.last?" · "+esc(x.last):"")+"</span>":"")+(sc>=3&&x.av!=="non"?'<span class="ok">Idéal pour '+esc(dn())+"</span>":"")+"<span>"+esc(x.t)+"</span>"+(x.d?"<span>"+esc(x.d)+"</span>":"")+"<span>"+CH[+x.c||0]+"</span><span>"+VU[+x.v||0]+"</span></div>"+
 (x.h?'<div class="hint">Meilleures heures : '+esc(x.h)+"</div>":"")+(x.o?"<div>"+esc(x.o)+"</div>":"")+
 '<div class="acts"><a href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">Itinéraire</a><button class="ghost" data-av="ok" data-i="'+i+'">Bien</button><button class="ghost" data-av="moy" data-i="'+i+'">Moyen</button><button class="ghost" data-av="non" data-i="'+i+'">À éviter</button><button class="ghost" data-ed="'+i+'">Modifier</button><button class="ghost" data-dl="'+i+'">Suppr.</button></div></div>'}).join(""):'<div class="empty">Aucun lieu pour l’instant. Ajoute ton premier coin calme.</div>';
-[].forEach.call($("pll").querySelectorAll("[data-av]"),function(b){b.onclick=function(){var x=S.places[+b.dataset.i];x.av=b.dataset.av;x.last=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"short"});save();places();toast(x.av==="ok"?"Super, un bon coin de plus pour Maiko.":x.av==="non"?"Noté : on l’évite pour l’instant.":"Noté. Essaie à une autre heure.")}});
+[].forEach.call($("pll").querySelectorAll("[data-av]"),function(b){b.onclick=function(){var x=S.places[+b.dataset.i];x.av=b.dataset.av;x.last=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"short"});save();places();toast(x.av==="ok"?"Super, un bon coin de plus pour "+dn()+".":x.av==="non"?"Noté : on l’évite pour l’instant.":"Noté. Essaie à une autre heure.")}});
 [].forEach.call($("pll").querySelectorAll("[data-ed]"),function(b){b.onclick=function(){var x=S.places[+b.dataset.ed];$("p_i").value=b.dataset.ed;$("p_n").value=x.n||"";$("p_t").value=x.t||"Autre";$("p_d").value=x.d||"";$("p_c").value=x.c||0;$("p_v").value=x.v||0;$("p_h").value=x.h||"";$("p_a").value=x.a||"";$("p_o").value=x.o||"";$("plf").open=true;$("p_s").textContent="Enregistrer les modifications";$("plf").scrollIntoView({behavior:"smooth"})}});
 [].forEach.call($("pll").querySelectorAll("[data-dl]"),function(b){b.onclick=function(){if(!b.dataset.c){b.dataset.c=1;b.textContent="Confirmer ?";return}S.places.splice(+b.dataset.dl,1);save();places()}})}
 $("p_s").onclick=function(){var n=$("p_n").value.trim();if(!n){$("p_n").focus();return}
@@ -316,10 +332,10 @@ $("lastb").textContent=t?"Dernière sauvegarde : "+new Date(t).toLocaleDateStrin
 var now=Date.now(),data=n+Object.keys(S.done).length,days=t?Math.floor((now-t)/864e5):0,fresh=S.log.some(function(e){return(e.t||0)>(t||0)});
 var need=data>=3&&(!t||(days>=30&&fresh))&&!((S.snoozeB||0)>now);
 $("remind").hidden=!need;
-if(need)$("remindt").textContent=t?"Ta dernière sauvegarde date de "+days+" jours. Fais-en une nouvelle pour ne pas perdre les progrès de Maiko.":"Tu n’as encore jamais sauvegardé. Une sauvegarde protège ton journal si tu changes de téléphone ou effaces le navigateur."}
+if(need)$("remindt").textContent=t?"Ta dernière sauvegarde date de "+days+" jours. Fais-en une nouvelle pour ne pas perdre les progrès de "+dn()+".":"Tu n’as encore jamais sauvegardé. Une sauvegarde protège ton journal si tu changes de téléphone ou effaces le navigateur."}
 $("rsave").onclick=function(){$("exp").click()};
 $("rlater").onclick=function(){S.snoozeB=Date.now()+7*864e5;save();backupHint();toast("D’accord, je te le rappellerai dans une semaine.")};
-function fileName(){var d=new Date(),p=function(x){return(x<10?"0":"")+x},nom=((S.dog&&S.dog.nom!==undefined?S.dog.nom:"Maiko")||"chien").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").toLowerCase();
+function fileName(){var d=new Date(),p=function(x){return(x<10?"0":"")+x},nom=((S.dog&&S.dog.nom)||"chien").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").toLowerCase();
 return"plan-"+nom+"-"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+".json"}
 var DL=null;try{window.claude&&window.claude.use&&window.claude.use("downloads").then(function(d){DL=d},function(){})}catch(e){}
 $("exp").onclick=function(){
@@ -339,15 +355,33 @@ if(!d||typeof d!=="object"||!Array.isArray(d.log)||typeof d.done!=="object"){toa
 var cur=S.log.length,pl=function(n){return n+" séance"+(n>1?"s":"")};
 PEND=d;$("askt").textContent="Restaurer cette sauvegarde ("+pl(d.log.length)+") ?"+(cur?" Elle remplacera les données actuelles de cet appareil ("+pl(cur)+").":"");$("ask").hidden=false;$("ok").focus()};
 r.readAsText(f)};
-$("ok").onclick=function(){if(!PEND)return;S=Object.assign(blank(),PEND);PEND=null;$("ask").hidden=true;save();renderAll();toast("Sauvegarde restaurée. Bon retour, Maiko !")};
+$("ok").onclick=function(){if(!PEND)return;S=Object.assign(blank(),PEND);PEND=null;migrate();$("ask").hidden=true;save();renderAll();toast("Sauvegarde restaurée. Bon retour, "+dn()+" !")};
 $("no").onclick=function(){PEND=null;$("ask").hidden=true};
 
 $("msg").textContent=MSG[Math.floor(Date.now()/864e5)%MSG.length];
-tabs();src();gear();renderAll();var h=location.hash.slice(1);show(TABS.some(function(t){return t[0]===h})?h:"plan");
+src();gear();renderAll();var h=location.hash.slice(1);show(TABS.some(function(t){return t[0]===h})?h:"plan");
 window.addEventListener("hashchange",function(){var h=location.hash.slice(1);if(TABS.some(function(t){return t[0]===h}))show(h)});
 
 /* ---- Installation depuis Claude (ordinateur) ---- */
 try{window.claude&&window.claude.use&&window.claude.use("desktop").then(function(d){if(!d||d.fs||!d.install)return;d.install.state().then(function(st){if(st!=="available")return;$("inst").hidden=false;$("inst").onclick=function(){d.install.request().catch(function(){})}})},function(){})}catch(e){}
+/* ---- Accueil ---- */
+function welcome(){$("welcome").hidden=!!(S.named||(S.dog&&S.dog.nom))}
+$("w_s").onclick=function(){var n=$("w_n").value.trim();if(!n){$("w_n").focus();return}S.dog=S.dog||{};S.dog.nom=n;S.named=1;save();renderAll();toast("Enchanté, "+n+" ! On commence par la phase 0.")};
+$("w_n").onkeydown=function(e){if(e.key==="Enter")$("w_s").click()};
+/* ---- Version complète ---- */
+function lockCard(t,items){return'<div class="card sun lock"><span class="ic">🔒</span><h3>'+esc(t)+'</h3><p style="margin:0">Fait partie de la version complète, avec :</p><ul>'+items.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul>'+(B.prix?'<p class="pr">'+esc(B.prix)+'</p><p class="hint" style="margin:0">Paiement unique, accès à vie, sans abonnement.</p>':"")+(B.lien?'<a class="main" href="'+esc(B.lien)+'" target="_blank" rel="noopener">Débloquer la version complète</a>':"")+'<label>Tu as déjà un code ?</label><div class="code"><input type="text" class="cin" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CHIEN-XXXX-XXXX" aria-label="Code de déblocage"><button class="sec unl">Valider</button></div></div>'}
+function gate(){var p=!!S.pro;$("lieuxIn").hidden=!p;$("lieuxLock").innerHTML=p?"":lockCard("Le carnet de balades calmes",["Note et classe tes lieux de balade","Repère les coins idéaux pour "+dn(),"Itinéraire en un clic, import de listes"]);
+$("psug").hidden=!!S.seedRouen;
+$("acc").innerHTML=p?'<h3>Version complète</h3><p style="margin:0">Tout le contenu est débloqué sur cet appareil. Merci de soutenir l’application !</p>'+(B.contact?'<p class="hint">Une question ? '+esc(B.contact)+"</p>":""):lockCard("Version complète",["Les phases 3 à 7 du plan, pas à pas","Les exercices : laisse, vol, rappel","Le carnet de balades calmes","Toutes les futures mises à jour"]).replace('class="card sun lock"','class="lock"')}
+function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return[].map.call(new Uint8Array(b),function(x){return(x<16?"0":"")+x.toString(16)}).join("")})}
+function unlock(inp){var c=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(!c){inp.focus();return}
+if(!window.crypto||!crypto.subtle){toast("Ouvre l’app depuis son adresse internet (https) pour valider ton code.");return}
+sha(c).then(function(h){if((B.codes||[]).indexOf(h)<0){toast("Ce code n’est pas reconnu. Vérifie les lettres, ou écris-nous.");inp.focus();return}
+S.pro=1;S.code=h.slice(0,12);save();renderAll();toast("Merci ! La version complète est débloquée.")})}
+document.addEventListener("click",function(e){var t=e.target;if(t.classList&&t.classList.contains("unl")){unlock(t.parentNode.querySelector(".cin"));return}
+var g=t.closest&&t.closest("[data-go]");if(g){show("know");setTimeout(function(){$(g.dataset.go).scrollIntoView({behavior:"smooth"})},50)}});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("cin"))unlock(e.target)});
+$("psug").onclick=function(){var n=S.places.length;seedPlaces();S.seedRouen=1;save();places();gate();toast((S.places.length-n)+" balades ajoutées.")};
 /* ---- Hors connexion ---- */
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){try{if(window.top===window)navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}}
 </script>
