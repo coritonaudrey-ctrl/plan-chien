@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le kiosque de Papa</title>
-<meta name="claude:search" content="Un kiosque à journaux numérique qui rassemble en un seul endroit les médias d'actualité de gauche et de gauche radicale, avec Blast à la une. On filtre par famille de médias, on cherche par nom et on garde ses favoris d'un clic. Une affiche rouge avec un kiosque illustré, façon portail de revue de presse.">
+<meta name="claude:search" content="Un kiosque à journaux numérique qui rassemble en un seul endroit les médias d'actualité de gauche et de gauche radicale, avec Blast à la une. On affiche les titres du jour de chaque média grâce à une recherche web, on filtre par famille de médias, on cherche par nom et on garde ses favoris d'un clic. Une affiche rouge avec un kiosque illustré, façon portail de revue de presse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -57,6 +57,21 @@ input[type=search]{flex:1 1 200px;min-height:44px;font:16px Archivo,sans-serif;p
 .star{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:transparent;cursor:pointer;color:var(--ink)}
 .star svg{width:24px;height:24px}
 .star[aria-pressed=true]{color:#e0a800}
+#jour{background:var(--soft)}
+#jour .top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:16px}
+#jour h2{font-size:clamp(32px,5vw,48px)}
+#jour .top p{margin:6px 0 0;color:var(--mut);max-width:40em}
+#jour .btn.r{background:var(--red);color:#fff;border-color:var(--red)}
+.news{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.news li{background:var(--bg);padding:12px 14px;border-left:4px solid var(--red)}
+.news li a{font-weight:800;text-decoration:none}
+.news li a:hover{text-decoration:underline}
+.news li small{display:block;color:var(--mut);font-size:13px}
+.news li p{margin:4px 0 0;font-size:15px}
+.news h4{margin:14px 0 4px;font:400 24px Anton,Impact,sans-serif}
+.card .news li{background:var(--bg);padding:8px 10px}
+.card .tb{min-height:44px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer;padding:6px 12px;align-self:flex-start}
+.st{color:var(--mut);font-size:14px;margin:6px 0}
 .empty{padding:24px;background:var(--soft);display:none}
 footer.band{background:var(--red);color:#fff;margin-top:48px}
 footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
@@ -106,6 +121,16 @@ footer p{margin:0}
    <p>Le souffle de l'info. Média indépendant lancé en 2021 par le journaliste Denis Robert : enquêtes, émissions et entretiens en vidéo, financés par les dons, sans pub et en accès libre.</p>
   </div>
   <div class="btns"><a class="btn y" href="https://www.blast-info.fr">Lire Blast</a><a class="btn" href="https://www.youtube.com/@BlastInfo">Sur YouTube</a></div>
+ </div>
+</section>
+
+<section class="band" id="jour">
+ <div class="in">
+  <div class="top">
+   <div><h2>L'actu du jour</h2><p id="jdate">Les derniers articles et vidéos, trouvés sur le web au moment où tu cliques.</p></div>
+   <div class="btns"><button class="btn r" id="loadUne" type="button">Voir les titres de Blast</button><button class="btn" id="loadFav" type="button">Titres de mes favoris</button></div>
+  </div>
+  <div id="jourOut"><p class="st">Touche un bouton pour charger les titres. Sur chaque carte plus bas, le bouton « Titres du jour » fait pareil pour ce média.</p></div>
  </div>
 </section>
 
@@ -173,7 +198,7 @@ const starSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 
 const chips=[['all','Tout'],['fav','★ Favoris'],...Object.entries(S)];
 $('chips').innerHTML=chips.map(([k,l])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k==='all'}">${esc(l)}</button>`).join('');
 function card(m){const[n,u,c,d,p]=m;const on=fav.has(n);
-return `<article class="card"><h3>${esc(n)}</h3><button class="star" type="button" data-n="${esc(n)}" aria-pressed="${on}" aria-label="${on?'Retirer':'Ajouter'} ${esc(n)} des favoris">${starSvg}</button><p>${esc(d)}</p><div class="meta"><span>${esc(p)}</span>${c==='rad'?'<span class="rad">Gauche radicale</span>':''}</div><a class="go" href="${u}">Ouvrir ${esc(n)} →</a></article>`}
+return `<article class="card"><h3>${esc(n)}</h3><button class="star" type="button" data-n="${esc(n)}" aria-pressed="${on}" aria-label="${on?'Retirer':'Ajouter'} ${esc(n)} des favoris">${starSvg}</button><p>${esc(d)}</p><div class="meta"><span>${esc(p)}</span>${c==='rad'?'<span class="rad">Gauche radicale</span>':''}</div>${ai?`<button class="tb" type="button" data-t="${esc(n)}">Titres du jour</button>`:''}<div class="cn" data-o="${esc(n)}"></div><a class="go" href="${u}">Ouvrir ${esc(n)} →</a></article>`}
 function draw(){const q=$('q').value.trim().toLowerCase();
 const ok=m=>(!q||(m[0]+' '+m[3]).toLowerCase().includes(q))&&(!onlyFav||fav.has(m[0]))&&(cat==='all'||cat==='fav'||m[2]===cat);
 let h='';for(const[k,l]of Object.entries(S)){const r=M.filter(m=>m[2]===k&&ok(m));if(r.length)h+=`<section class="sec"><h2>${esc(l)}</h2><div class="grid">${r.map(card).join('')}</div></section>`}
@@ -184,7 +209,36 @@ $('q').addEventListener('input',draw);
 $('list').addEventListener('click',e=>{const b=e.target.closest('.star');if(!b)return;const n=b.dataset.n;fav.has(n)?fav.delete(n):fav.add(n);try{localStorage.setItem(K,JSON.stringify([...fav]))}catch(_){}draw()});
 $('favBtn').addEventListener('click',()=>{setCat('fav');$('tous').scrollIntoView()});
 addEventListener('claude:export',e=>e.detail.setRows('#list',M.map(m=>({'Média':m[0],'Famille':S[m[2]],'Description':m[3],'Accès':m[4],'Lien':m[1],'Favori':fav.has(m[0])?'oui':''}))));
+let ai=null;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const cache={};try{const c=JSON.parse(localStorage.getItem('kiosque-papa-news')||'{}');if(c.d===today())Object.assign(cache,c.v)}catch(e){}
+const save=()=>{try{localStorage.setItem('kiosque-papa-news',JSON.stringify({d:today(),v:cache}))}catch(e){}};
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+async function fetchNews(n){
+ if(cache[n])return cache[n];
+ const m=M.find(x=>x[0]===n),h=host(m[1]);
+ const d=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const v=await ai.json(`Nous sommes le ${d}. Cherche sur le web les 3 à 5 articles ou vidéos les plus récents publiés par le média français "${n}" (site ${h}). Ne garde que des liens de ce site ou de sa chaîne officielle. Réponds uniquement en JSON : {"items":[{"titre":"...","url":"https://...","date":"date de publication en clair","resume":"une phrase neutre en français"}]}. Si tu ne trouves rien de récent, renvoie {"items":[]}.`,{webSearch:true,modelTier:'quick'});
+ const it=(v&&Array.isArray(v.items)?v.items:[]).filter(x=>x&&typeof x.titre==='string'&&typeof x.url==='string'&&/^https:\/\//.test(x.url)).slice(0,5);
+ cache[n]=it;save();return it}
+function list(it){if(!it.length)return '<p class="st">Rien de récent trouvé pour l\'instant. Ouvre le site directement.</p>';
+ return '<ul class="news">'+it.map(x=>`<li><a href="${esc(x.url)}">${esc(x.titre)}</a>${x.date?`<small>${esc(String(x.date))}</small>`:''}${x.resume?`<p>${esc(String(x.resume))}</p>`:''}</li>`).join('')+'</ul>'}
+function err(e){return `<p class="st">${e&&e.code==='rate_limited'?'Trop de demandes d\'un coup : réessaie dans quelques minutes.':e&&e.code==='not_granted'?'La recherche n\'a pas été autorisée.':'Impossible de charger les titres pour le moment.'}</p>`}
+async function many(names,out,btn){btn.disabled=true;out.innerHTML='';
+ for(const n of names){const box=document.createElement('div');box.innerHTML=`<h4>${esc(n)}</h4><p class="st">Recherche en cours…</p>`;out.append(box);
+  try{box.innerHTML=`<h4>${esc(n)}</h4>`+list(await fetchNews(n))}catch(e){box.innerHTML=`<h4>${esc(n)}</h4>`+err(e);if(e&&e.code)break}}
+ btn.disabled=false}
+$('loadUne').addEventListener('click',e=>many(['Blast'],$('jourOut'),e.currentTarget));
+$('loadFav').addEventListener('click',e=>{const f=M.map(m=>m[0]).filter(n=>fav.has(n)).slice(0,6);
+ if(!f.length){$('jourOut').innerHTML='<p class="st">Pas encore de favoris : touche l\'étoile sur les cartes de tes médias préférés (6 maximum chargés à la fois).</p>';return}
+ many(f,$('jourOut'),e.currentTarget)});
+$('list').addEventListener('click',async e=>{const b=e.target.closest('.tb');if(!b)return;const n=b.dataset.t;
+ const o=[...document.querySelectorAll('.cn')].find(x=>x.dataset.o===n);b.disabled=true;o.innerHTML='<p class="st">Recherche en cours…</p>';
+ try{o.innerHTML=list(await fetchNews(n));b.remove()}catch(er){o.innerHTML=err(er);b.disabled=false}});
 draw();
+(async()=>{const s=await window.claude?.use?.('sample');if(!s)return $('jour').remove();
+ try{const l=await s.limits();if(!l.webSearch)return $('jour').remove()}catch(e){}
+ ai=s;draw()})();
 }
 </script>
 </body>
