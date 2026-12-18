@@ -33,6 +33,13 @@ h2.s{font-size:clamp(30px,4vw,42px);border-bottom:4px solid var(--red);padding-b
 .it b{display:block;font-size:13px;font-weight:800;color:var(--acc)}
 .it span{display:block;font-size:17px;font-weight:600;line-height:1.35}
 .it:hover span{text-decoration:underline}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px}
+.vid{display:block;background:#211a1d}
+.vid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.vid span{display:block;padding:10px 12px 12px;font:400 19px/1.15 Anton,Impact,sans-serif;letter-spacing:.2px}
+.vid small{display:block;padding:0 12px 12px;color:#b8adb1;font-size:13px}
+.vid:hover span{text-decoration:underline}
+.more{display:inline-block;margin-top:16px;color:var(--yel);font-weight:800;min-height:44px;line-height:44px}
 .week{background:var(--soft)}
 .all{display:flex;flex-wrap:wrap;gap:8px}
 .all a{padding:8px 14px;min-height:44px;display:flex;align-items:center;border:2px solid var(--ink);font-weight:600;font-size:15px}
@@ -74,6 +81,7 @@ footer.band{background:var(--red);color:#fff;font-size:14px}
   <span class="tag">À la une</span>
   <h2>Blast</h2>
   <div class="list" id="blast"><a class="it" href="https://www.blast-info.fr"><span>Ouvrir Blast</span></a></div>
+  <a class="more" href="https://www.youtube.com/@BlastInfo">Toutes les vidéos de Blast →</a>
  </div>
 </section>
 
@@ -102,7 +110,10 @@ const it=(n,x)=>`<a class="it" href="${esc(x.u)}">${n?`<b>${esc(n)}</b>`:''}<spa
 $('all').innerHTML=M.map(([n,u])=>`<a href="${u}">${esc(n)}</a>`).join('');
 fetch('news.json').then(r=>r.json()).then(d=>{if(!d||!d.medias)return;
  const h=n=>(d.medias[n]||[]).filter(ok);
- const b=h('Blast').slice(0,3);if(b.length)$('blast').innerHTML=b.map(x=>it('',x)).join('');
+ const v=(Array.isArray(d.videos)?d.videos:[]).filter(x=>ok(x)||(x&&typeof x.t==='string'&&/^https:\/\/www\.youtube\.com\//.test(x.u))).slice(0,3);
+ const when=x=>x.d?new Date(x.d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'';
+ if(v.length){$('blast').className='vids';$('blast').innerHTML=v.map(x=>`<a class="vid" href="${esc(x.u)}">${typeof x.img==='string'&&x.img.startsWith('data:image/jpeg;base64,')?`<img src="${esc(x.img)}" alt="" loading="lazy">`:''}<span>${esc(x.t)}</span><small>${esc(when(x))}</small></a>`).join('')}
+ else{const b=h('Blast').slice(0,3);if(b.length)$('blast').innerHTML=b.map(x=>it('',x)).join('')}
  const w=M.slice(1).map(([n])=>[n,h(n)[0]]).filter(x=>x[1]).sort((p,q)=>String(q[1].d).localeCompare(String(p[1].d))).slice(0,8);
  if(w.length){$('out').innerHTML=w.map(([n,x])=>it(n,x)).join('');$('week').hidden=false}
  $('sub').textContent='Ta presse de gauche, en bref. Mis à jour le '+new Date(d.maj).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+'.';
