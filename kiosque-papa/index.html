@@ -4,57 +4,108 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le kiosque de Papa</title>
-<meta name="claude:search" content="Une page d'actualités minimaliste : quelques titres récents de Blast et de médias de gauche, un seul par média, puis la liste des médias en liens. Sobre, noir et blanc avec un accent rouge, dans l'esprit d'une revue de presse courte.">
+<meta name="claude:search" content="Une revue de presse courte sur une affiche rouge avec un kiosque à journaux illustré : les derniers titres de Blast à la une, huit titres de la semaine de médias de gauche, un par média, puis la liste des médias en liens.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#eee);--mut:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#ebebeb,#2a2a2a);--red:light-dark(#d0021b,#ff5a6e)}
+:root{color-scheme:light dark;--red:light-dark(#d0021b,#a50016);--bg:light-dark(#fff,#141012);--ink:light-dark(#141012,#f4efe9);--soft:light-dark(#f4efe9,#211a1d);--line:light-dark(#e2d9d0,#3a2f33);--yel:#ffd23f;--mut:light-dark(#5d5458,#b8adb1);--acc:light-dark(#d0021b,#ff6b7d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
-.w{max-width:680px;margin:0 auto;padding:0 max(16px,4vw)}
-header{padding:48px 0 0}
-h1{font-size:clamp(32px,6vw,44px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
-h1 b{color:var(--red)}
-.sub{color:var(--mut);margin:8px 0 0;font-size:15px}
-h2{font-size:13px;font-weight:700;color:var(--mut);margin:40px 0 0}
-.row{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
-.row .s{font-size:13px;font-weight:700;color:var(--red)}
-.row .t{display:block;font-size:17px;font-weight:500;line-height:1.35;margin-top:2px}
-.row:hover .t{text-decoration:underline}
-:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.all{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.all a{padding:8px 12px;border:1px solid var(--line);border-radius:20px;font-size:14px;min-height:40px;display:flex;align-items:center}
-.all a:hover{border-color:var(--red);color:var(--red)}
-footer{color:var(--mut);font-size:13px;padding:40px 0 48px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1080px;margin:0 auto}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+header.band{background:var(--red);color:#fff;padding-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.hero h1{font-size:clamp(44px,7vw,80px)}
+.ded{display:inline-block;background:var(--yel);color:#141012;font-weight:800;padding:6px 12px;margin-bottom:18px}
+.sub{font-size:17px;margin:14px 0 0;padding-bottom:clamp(28px,4vw,56px)}
+.hero svg{width:100%;height:auto;display:block}
+.une{background:#141012;color:#fff}
+.tag{display:inline-block;background:var(--yel);color:#141012;font-weight:800;padding:4px 10px;font-size:14px}
+.une h2{font-size:clamp(40px,6vw,60px);margin:10px 0 8px}
+h2.s{font-size:clamp(30px,4vw,42px);border-bottom:4px solid var(--red);padding-bottom:6px;margin-bottom:14px}
+.list{display:grid;gap:10px}
+.it{display:block;padding:12px 16px;border-left:4px solid var(--red);background:var(--bg)}
+.une .it{background:#211a1d;border-color:var(--yel)}
+.it b{display:block;font-size:13px;font-weight:800;color:var(--acc)}
+.it span{display:block;font-size:17px;font-weight:600;line-height:1.35}
+.it:hover span{text-decoration:underline}
+.week{background:var(--soft)}
+.all{display:flex;flex-wrap:wrap;gap:8px}
+.all a{padding:8px 14px;min-height:44px;display:flex;align-items:center;border:2px solid var(--ink);font-weight:600;font-size:15px}
+.all a:hover{background:var(--red);border-color:var(--red);color:#fff}
+footer.band{background:var(--red);color:#fff;font-size:14px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.hero svg{max-width:460px}.sub{padding-bottom:8px}}
 </style>
 </head>
 <body>
-<header class="w">
- <h1>Le kiosque de Papa<b>.</b></h1>
- <p class="sub" id="sub">Joyeux Noël Papa.</p>
+<header class="band">
+ <div class="in hero">
+  <div>
+   <span class="ded">Joyeux Noël Papa !</span>
+   <h1>Le kiosque de Papa</h1>
+   <p class="sub" id="sub">Ta presse de gauche, en bref, chaque semaine.</p>
+  </div>
+  <svg viewBox="0 0 520 380" role="img" aria-label="Un kiosque à journaux avec Blast, Mediapart et L'Humanité en vitrine">
+   <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2226"/><stop offset="1" stop-color="#141012"/></linearGradient></defs>
+   <rect x="40" y="96" width="440" height="284" fill="url(#g)"/>
+   <rect x="40" y="96" width="18" height="284" fill="#3a3035"/>
+   <path d="M20 96 Q260 30 500 96 Z" fill="#141012"/>
+   <path d="M20 96h480v40H20z" fill="#fff"/>
+   <path d="M20 96h40v40H20zM100 96h40v40h-40zM180 96h40v40h-40zM260 96h40v40h-40zM340 96h40v40h-40zM420 96h40v40h-40z" fill="#ffd23f"/>
+   <path d="M20 136 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0Z" fill="#fff"/>
+   <text x="260" y="76" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="28" fill="#fff">PRESSE</text>
+   <g font-family="Anton,Impact,sans-serif" text-anchor="middle">
+    <g transform="rotate(-3 140 230)"><rect x="80" y="168" width="120" height="150" fill="#fff"/><rect x="80" y="168" width="120" height="40" fill="#d0021b"/><text x="140" y="198" font-size="26" fill="#fff">BLAST</text><rect x="92" y="218" width="96" height="44" fill="#ffd23f"/><rect x="92" y="270" width="96" height="6" fill="#bbb"/><rect x="92" y="282" width="80" height="6" fill="#bbb"/><rect x="92" y="294" width="88" height="6" fill="#bbb"/></g>
+    <g><rect x="214" y="164" width="120" height="150" fill="#fff"/><rect x="214" y="164" width="120" height="34" fill="#141012"/><text x="274" y="190" font-size="19" fill="#fff">MEDIAPART</text><rect x="226" y="208" width="96" height="6" fill="#bbb"/><rect x="226" y="220" width="80" height="6" fill="#bbb"/><rect x="226" y="236" width="96" height="50" fill="#d0021b"/><rect x="226" y="294" width="70" height="6" fill="#bbb"/></g>
+    <g transform="rotate(3 400 230)"><rect x="344" y="168" width="120" height="150" fill="#fff"/><text x="404" y="196" font-size="18" fill="#d0021b">L'HUMANITÉ</text><rect x="356" y="206" width="96" height="3" fill="#d0021b"/><rect x="356" y="216" width="96" height="56" fill="#3a3035"/><rect x="356" y="280" width="90" height="6" fill="#bbb"/><rect x="356" y="292" width="72" height="6" fill="#bbb"/></g>
+   </g>
+   <rect x="40" y="330" width="440" height="50" fill="#3a3035"/>
+   <rect x="40" y="330" width="440" height="6" fill="#55484e"/>
+  </svg>
+ </div>
 </header>
-<main class="w">
- <div id="out"></div>
- <h2>Tous les médias</h2>
- <div class="all" id="all"></div>
-</main>
-<footer class="w">Mis à jour chaque semaine. Certains articles demandent un abonnement.</footer>
+
+<section class="band une" id="une">
+ <div class="in">
+  <span class="tag">À la une</span>
+  <h2>Blast</h2>
+  <div class="list" id="blast"><a class="it" href="https://www.blast-info.fr"><span>Ouvrir Blast</span></a></div>
+ </div>
+</section>
+
+<section class="band week" id="week" hidden>
+ <div class="in">
+  <h2 class="s">Cette semaine</h2>
+  <div class="list" id="out"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2 class="s">Tous les médias</h2>
+  <div class="all" id="all"></div>
+ </div>
+</section>
+
+<footer class="band"><div class="in">Mis à jour chaque semaine. Certains articles demandent un abonnement.</div></footer>
 <script>
 {
 const M=[['Blast','https://www.blast-info.fr'],['Mediapart','https://www.mediapart.fr'],['L\'Humanité','https://www.humanite.fr'],['Libération','https://www.liberation.fr'],['Le Média','https://www.lemediatv.fr'],['Politis','https://www.politis.fr'],['Le Monde diplomatique','https://www.monde-diplomatique.fr'],['Reporterre','https://reporterre.net'],['Basta!','https://basta.media'],['Alternatives Économiques','https://www.alternatives-economiques.fr'],['Arrêt sur images','https://www.arretsurimages.net'],['StreetPress','https://www.streetpress.com'],['Off Investigation','https://www.off-investigation.fr'],['Acrimed','https://www.acrimed.org'],['Hors-Série','https://www.hors-serie.net'],['Regards','https://www.regards.fr'],['Le Vent Se Lève','https://lvsl.fr'],['Frustration','https://www.frustrationmagazine.fr'],['Socialter','https://www.socialter.fr'],['Fakir','https://www.fakirpresse.info'],['Rapports de force','https://rapportsdeforce.fr'],['Mr Mondialisation','https://mrmondialisation.org'],['Révolution Permanente','https://www.revolutionpermanente.fr'],['Lundimatin','https://lundi.am'],['Contretemps','https://www.contretemps.eu'],['L\'Anticapitaliste','https://lanticapitaliste.org'],['Lutte Ouvrière','https://www.lutte-ouvriere.org']];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ok=x=>x&&typeof x.t==='string'&&typeof x.u==='string'&&/^https:\/\//.test(x.u)&&x.t.length>24&&!/^[-–]|^la une d/i.test(x.t);
-const row=(n,x)=>`<a class="row" href="${esc(x.u)}">${n?`<span class="s">${esc(n)}</span>`:''}<span class="t">${esc(x.t)}</span></a>`;
+const it=(n,x)=>`<a class="it" href="${esc(x.u)}">${n?`<b>${esc(n)}</b>`:''}<span>${esc(x.t)}</span></a>`;
 $('all').innerHTML=M.map(([n,u])=>`<a href="${u}">${esc(n)}</a>`).join('');
 fetch('news.json').then(r=>r.json()).then(d=>{if(!d||!d.medias)return;
  const h=n=>(d.medias[n]||[]).filter(ok);
- const blast=h('Blast').slice(0,3);
- const une=M.slice(1).map(([n])=>[n,h(n)[0]]).filter(x=>x[1]).sort((a,b)=>String(b[1].d).localeCompare(String(a[1].d))).slice(0,8);
- $('out').innerHTML=(blast.length?'<h2>Blast</h2>'+blast.map(x=>row('',x)).join(''):'')+(une.length?'<h2>Cette semaine</h2>'+une.map(([n,x])=>row(n,x)).join(''):'');
- $('sub').textContent='Joyeux Noël Papa. Mis à jour le '+new Date(d.maj).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+'.';
+ const b=h('Blast').slice(0,3);if(b.length)$('blast').innerHTML=b.map(x=>it('',x)).join('');
+ const w=M.slice(1).map(([n])=>[n,h(n)[0]]).filter(x=>x[1]).sort((p,q)=>String(q[1].d).localeCompare(String(p[1].d))).slice(0,8);
+ if(w.length){$('out').innerHTML=w.map(([n,x])=>it(n,x)).join('');$('week').hidden=false}
+ $('sub').textContent='Ta presse de gauche, en bref. Mis à jour le '+new Date(d.maj).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+'.';
 }).catch(()=>{});
 }
 </script>
