@@ -1,6 +1,6 @@
 // Plan chien réactif : tout est mis en cache pour fonctionner sans connexion.
 // Change VERSION à chaque mise à jour des fichiers pour que les téléphones la récupèrent.
-const VERSION = "plan-chien-v12";
+const VERSION = "plan-chien-v13";
 const FILES = [
   "./",
   "./index.html",
