@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plan chien réactif</title>
-<meta name="claude:search" content="Application de suivi et de motivation pour rééduquer un chien réactif envers les animaux : plan en six phases, checklist de balade, journal avec courbe de distance, objectifs hebdomadaires, badges, messages d’encouragement et sources scientifiques. Exercices laisse, vol et rappel. Routine quotidienne, calcul de la ration de croquettes, faim ou vol, haleine et brossage des dents, conseils pour apaiser le chien et construire la confiance, plan pour calmer les trajets en voiture. Carnet de lieux de balade calmes avec itinéraire, avec des suggestions autour de Rouen. Onglets matériel avec prix, jeux et récompenses, et fiche du chien. Sauvegarde et restauration des données, avec rappel de sauvegarde. Installable, fonctionne hors connexion. Style pop : couleurs vives corail, jaune et bleu, contours noirs et ombres franches, portrait de chien façon sticker.">
+<meta name="claude:search" content="Application de suivi et de motivation pour rééduquer un chien réactif envers les animaux : plan en six phases, checklist de balade, journal avec courbe de distance, objectifs hebdomadaires, badges, messages d’encouragement et sources scientifiques. Exercices laisse, vol et rappel. Routine quotidienne, calcul de la ration de croquettes, faim ou vol, haleine et brossage des dents, conseils pour apaiser le chien et construire la confiance, plan pour calmer les trajets en voiture. Carnet de lieux de balade calmes avec itinéraire, avec des suggestions autour de Rouen. Onglets matériel avec prix, jeux et récompenses, et fiche du chien. Sauvegarde et restauration des données, avec rappel de sauvegarde. Installable, fonctionne hors connexion. Style moderne et épuré : fond blanc, cartes gris clair, un seul accent vert, barre d’onglets en bas, portrait de chien façon sticker.">
 <meta name="description" content="Plan de rééducation pour chien réactif : phases, journal, exercices, fiche du chien. Fonctionne hors connexion.">
-<meta name="theme-color" content="#ff5c47" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#ff5c47" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,93 +16,85 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
-@font-face{font-family:Fredoka;font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/fredoka.woff2) format("woff2")}
-@font-face{font-family:Nunito;font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/nunito.woff2) format("woff2")}
-:root{--bg:#fff8ee;--card:#fff;--ink:#1d1a2f;--mute:#5e5873;--terra:#ff5c47;--sage:#3d5afe;--sun:#ffc93c;--rose:#ff8fb1;--mint:#2ed39a;--line:#e9e1d3;--edge:#1d1a2f;--shc:#1d1a2f;--onT:#1d1a2f;--onB:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15131d;--card:#221f2d;--ink:#fff4e6;--mute:#bdb6cc;--terra:#ff6b57;--sage:#6b82ff;--sun:#ffd25e;--rose:#ff9ebe;--mint:#3fe0a8;--line:#3a3548;--edge:#fff4e6;--shc:#000;--onT:#15131d;--onB:#15131d}}
-:root[data-theme="dark"]{--bg:#15131d;--card:#221f2d;--ink:#fff4e6;--mute:#bdb6cc;--terra:#ff6b57;--sage:#6b82ff;--sun:#ffd25e;--rose:#ff9ebe;--mint:#3fe0a8;--line:#3a3548;--edge:#fff4e6;--shc:#000;--onT:#15131d;--onB:#15131d}
-html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-tap-highlight-color:transparent;scroll-behavior:smooth;interpolate-size:allow-keywords}
+:root{--f:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--bg:#fff;--card:#f4f5f7;--ink:#15181d;--mute:#6b7280;--terra:#0a7f58;--sage:#0a7f58;--sun:#e8f5ef;--rose:#f4f5f7;--mint:#0a7f58;--line:#e4e6ea;--edge:#e4e6ea;--shc:transparent;--onT:#fff;--onB:#fff;--amb:#b7791f;--pink:#c2416b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#1a1d23;--ink:#eef0f3;--mute:#9aa1ab;--terra:#3ccf97;--sage:#3ccf97;--sun:#14302a;--rose:#1a1d23;--mint:#3ccf97;--line:#2a2e36;--edge:#2a2e36;--onT:#0f1115;--onB:#0f1115;--amb:#e0a64a;--pink:#e7799a}}
+:root[data-theme="dark"]{--bg:#0f1115;--card:#1a1d23;--ink:#eef0f3;--mute:#9aa1ab;--terra:#3ccf97;--sage:#3ccf97;--sun:#14302a;--rose:#1a1d23;--mint:#3ccf97;--line:#2a2e36;--edge:#2a2e36;--onT:#0f1115;--onB:#0f1115;--amb:#e0a64a;--pink:#e7799a}
+html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth;interpolate-size:allow-keywords}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overscroll-behavior-y:none;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;margin:0;line-height:1.1}
-header{background:var(--terra);border-bottom:3px solid var(--edge);padding:20px max(16px,calc((100% - 688px) / 2)) 22px;display:flex;align-items:center;gap:16px;color:#1d1a2f}
-header svg{width:92px;height:92px;flex:none;transform:rotate(-6deg);filter:drop-shadow(3px 3px 0 #1d1a2f)}
-h1{font-size:clamp(30px,8vw,44px);font-weight:700;color:#1d1a2f;letter-spacing:-.01em}
-.sub{margin:6px 0 0;font:600 16px Fredoka,Nunito,system-ui;color:#1d1a2f;opacity:.85}
-.today{max-width:720px;margin:18px auto 0;padding:0 16px}
-.today div{background:var(--sage);color:var(--onB);border:2.5px solid var(--edge);box-shadow:4px 4px 0 var(--shc);border-radius:20px;padding:14px 18px;font:600 17px/1.35 Fredoka,Nunito,system-ui;text-align:center}
-nav{display:flex;gap:8px;max-width:720px;margin:14px auto 0;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 12px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--bg);scroll-behavior:smooth;transition:box-shadow .2s}
-nav.stuck{box-shadow:0 3px 0 var(--line)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overscroll-behavior-y:none;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:var(--f);font-weight:700;margin:0;line-height:1.2;letter-spacing:-.01em}
+header{max-width:720px;margin:auto;padding:20px 16px 6px;display:flex;align-items:center;gap:14px}
+header svg{width:58px;height:58px;flex:none}
+h1{font-size:clamp(24px,6.5vw,30px)}
+.sub{margin:2px 0 0;color:var(--mute);font-size:15px}
+.today{max-width:720px;margin:12px auto 0;padding:0 16px}
+.today div{background:var(--sun);color:var(--ink);border-radius:14px;padding:12px 16px;font-size:15px;font-weight:500}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:safe center;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));overflow-x:auto;scrollbar-width:none;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);scroll-behavior:smooth}
 nav::-webkit-scrollbar{display:none}
-nav button{flex:1;white-space:nowrap;border:2.5px solid var(--edge);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:999px;font:600 15px Fredoka,Nunito,system-ui;cursor:pointer;transition:background .2s,transform .15s,box-shadow .15s;margin-bottom:3px}
-nav button[aria-selected="true"]{background:var(--sun);color:#1d1a2f;box-shadow:3px 3px 0 var(--shc);transform:translate(-1px,-1px)}
-main{max-width:720px;margin:auto;padding:6px 16px 48px;overflow-x:clip;touch-action:pan-y}
+nav button{flex:none;white-space:nowrap;border:0;background:none;color:var(--mute);padding:10px 13px;border-radius:10px;font:600 14px var(--f);cursor:pointer;transition:background .2s,color .2s;min-height:44px}
+nav button[aria-selected="true"]{color:var(--terra);background:var(--sun)}
+main{max-width:720px;margin:auto;padding:14px 16px 24px;overflow-x:clip;touch-action:pan-y}
 section{display:none}section.on{display:block;animation:fade .25s ease-out}
-section.in-r{animation:inR .3s cubic-bezier(.2,.8,.2,1)}section.in-l{animation:inL .3s cubic-bezier(.2,.8,.2,1)}
-@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes inR{from{opacity:.3;transform:translateX(18%)}to{opacity:1;transform:none}}@keyframes inL{from{opacity:.3;transform:translateX(-18%)}to{opacity:1;transform:none}}
+section.in-r{animation:inR .28s cubic-bezier(.2,.8,.2,1)}section.in-l{animation:inL .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes inR{from{opacity:.3;transform:translateX(14%)}to{opacity:1;transform:none}}@keyframes inL{from{opacity:.3;transform:translateX(-14%)}to{opacity:1;transform:none}}
 section.drag{transition:none}section.back{transition:transform .2s ease-out,opacity .2s}
-button:active{transform:translate(2px,2px)!important;box-shadow:none!important}
+button:active{opacity:.75}
 details::details-content{block-size:0;overflow:hidden;transition:block-size .3s ease,content-visibility .3s allow-discrete}details[open]::details-content{block-size:auto}
-.dots{display:flex;justify-content:center;gap:6px;margin:4px 0 12px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:all .25s}.dots i.on{width:22px;border-radius:5px;background:var(--terra)}
-.card{background:var(--card);border:2.5px solid var(--edge);box-shadow:5px 5px 0 var(--shc);border-radius:22px;padding:18px;margin-bottom:18px}
-.card h3{font-size:21px;margin-bottom:8px}
-.sun,.rose,.sage{--ink:#1d1a2f;--mute:#3d3850;--line:rgba(29,26,47,.2);--card:#fff;--bg:#fff8ee;--edge:#1d1a2f;--sage:#3d5afe;color:var(--ink)}.sun{background:var(--sun)}.rose{background:var(--rose)}.sage{background:var(--mint)}
-.card.sun,.card.rose,.card.sage{border-color:#1d1a2f}
-.sun a,.rose a,.sage a{color:#1d1a2f!important}.sun .hint,.rose .hint,.sage .hint{color:#1d1a2f;opacity:.75}
-.sun .chk,.rose .chk,.sage .chk,.sun .gear,.rose .gear,.sage .gear,.sun .entry,.rose .entry,.sage .entry{border-top-color:rgba(29,26,47,.25)}
-.bar{height:16px;background:var(--card);border:2.5px solid var(--edge);border-radius:999px;overflow:hidden;margin:8px 0 18px}
-.bar i{display:block;height:100%;background:var(--mint);width:0;transition:width .4s;border-right:2.5px solid var(--edge)}
-#prog{font:600 17px Fredoka,Nunito,system-ui}
-details{background:var(--card);border:2.5px solid var(--edge);border-radius:20px;margin-bottom:14px;box-shadow:4px 4px 0 var(--shc);transition:box-shadow .2s}
-details[open]{box-shadow:6px 6px 0 var(--terra)}
-summary{padding:15px 18px;cursor:pointer;font:600 18px Fredoka,Nunito,system-ui;list-style:none;position:relative;padding-right:48px}
-summary::after{content:"+";position:absolute;right:14px;top:50%;translate:0 -50%;width:28px;height:28px;border-radius:50%;background:var(--sun);color:#1d1a2f;border:2px solid var(--edge);display:grid;place-items:center;font:700 18px/1 Fredoka,system-ui;transition:rotate .25s}
-details[open]>summary::after{rotate:45deg}
+.dots{display:none}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:12px}
+.card h3{font-size:18px;margin-bottom:8px}
+.sun{background:var(--sun)}
+.bar{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0 18px}
+.bar i{display:block;height:100%;background:var(--terra);width:0;transition:width .4s;border-radius:999px}
+#prog{font-size:15px;color:var(--mute)}#prog b{color:var(--ink)}
+details{background:var(--card);border-radius:16px;margin-bottom:10px}
+summary{padding:15px 48px 15px 18px;cursor:pointer;font:600 17px var(--f);list-style:none;position:relative}
+summary::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;translate:0 -70%;rotate:45deg;transition:rotate .25s,translate .25s}
+details[open]>summary::after{rotate:225deg;translate:0 -20%}
 summary::-webkit-details-marker{display:none}
-summary small{display:block;font:600 14px Nunito,system-ui;color:var(--mute)}
+summary small{display:block;font:400 14px var(--f);color:var(--mute);margin-top:2px}
 .body{padding:0 18px 16px}
-.body h4{margin:14px 0 4px;font:600 16px Fredoka,Nunito,system-ui;color:var(--terra)}
+.body h4,.h4{margin:16px 0 4px;font:700 15px var(--f);color:var(--terra)}
 .body ul{margin:4px 0;padding-left:20px}
-#carl span,#rt span{font-weight:500}#rt .hr{display:inline-block;min-width:62px;margin-right:6px;padding:0 8px;border:2px solid var(--edge);border-radius:999px;background:#fff;font:700 13px/1.5 Nunito,system-ui;text-align:center}#carl b{font-weight:800}
-.fres{margin-top:14px;padding:12px 14px;border:2.5px solid var(--edge);border-radius:16px;background:var(--sun);color:#1d1a2f}.fres .hint{color:#1d1a2f}.fres .big{font:600 18px Fredoka,Nunito,system-ui}.fres .big b{font-size:34px}.h4{font:600 16px Fredoka,Nunito,system-ui;color:var(--terra);margin:14px 0 4px}.rose .h4{color:#1d1a2f}
-.sun .pr,.rose .pr,.sage .pr{color:#1d1a2f;background:rgba(255,255,255,.55);padding:0 6px;border-radius:6px}
-.sh{font-size:24px;margin:26px 0 12px}.lvl{display:inline-block;font:700 12px Nunito,system-ui;padding:1px 9px;border-radius:999px;border:2px solid var(--edge);color:#1d1a2f;margin:4px 6px 0 0;vertical-align:middle}.l1{background:var(--mint)}.l2{background:var(--sun)}.l3{background:var(--rose)}.l4{background:#fff}
-.skw{margin-top:18px;padding-top:14px;border-top:2.5px dashed var(--edge)}.skw h4{margin-top:0}
-.skw details{box-shadow:none;border-width:2px;border-radius:16px;margin-bottom:10px;background:var(--bg)}.skw details[open]{box-shadow:3px 3px 0 var(--sage)}.skw summary{font-size:16px;padding:12px 44px 12px 14px}.skw summary::after{width:24px;height:24px;font-size:16px;right:10px;background:var(--rose)}.skw .body{padding:0 14px 12px}
-.chk{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:2px solid var(--line)}
-.chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:1px 0 0;flex:none;border:2.5px solid var(--edge);border-radius:8px;background:var(--card);cursor:pointer;display:grid;place-items:center;transition:background .15s}
-.chk input:checked{background:var(--mint)}.chk input:checked::after{content:"";width:6px;height:11px;border:solid #1d1a2f;border-width:0 3px 3px 0;rotate:45deg;margin-top:-3px}
-label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
-input[type=number],input[type=text],input[type=date],select,textarea{width:100%;padding:11px 12px;border:2.5px solid var(--edge);border-radius:14px;background:var(--card);color:var(--ink);font:16px Nunito,system-ui}
-input:focus,select:focus,textarea:focus{box-shadow:3px 3px 0 var(--sage)}
-button.main{margin-top:14px;width:100%;padding:13px;border:2.5px solid var(--edge);border-radius:999px;background:var(--terra);color:var(--onT);font:600 17px Fredoka,Nunito,system-ui;cursor:pointer;box-shadow:4px 4px 0 var(--shc);transition:transform .1s,box-shadow .1s}
-button.ghost{background:var(--card);border:2px solid var(--edge);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px Nunito,system-ui;cursor:pointer}
-button.sec{flex:1;padding:12px;border:2.5px solid var(--edge);border-radius:999px;background:var(--card);color:var(--ink);font:600 16px Fredoka,Nunito,system-ui;cursor:pointer;box-shadow:3px 3px 0 var(--shc)}
-button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
-a{color:var(--sage);font-weight:700}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-weight:500}
+.chk input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:1px 0 0;flex:none;border:2px solid var(--mute);border-radius:7px;background:var(--bg);cursor:pointer;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.chk input:checked{background:var(--terra);border-color:var(--terra)}.chk input:checked::after{content:"";width:5px;height:10px;border:solid var(--onT);border-width:0 2.5px 2.5px 0;rotate:45deg;margin-top:-3px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input[type=number],input[type=text],input[type=date],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px var(--f)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--terra);outline-offset:0;border-color:transparent}
+button.main{margin-top:14px;width:100%;padding:13px;border:0;border-radius:12px;background:var(--terra);color:var(--onT);font:600 16px var(--f);cursor:pointer}
+button.ghost{background:none;border:1px solid var(--line);color:var(--mute);border-radius:10px;padding:7px 12px;font:500 13px var(--f);cursor:pointer}
+button.sec{flex:1;padding:12px;border:1px solid var(--terra);border-radius:12px;background:none;color:var(--terra);font:600 15px var(--f);cursor:pointer}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+a{color:var(--terra);font-weight:600}
 .row{display:flex;gap:10px}.row>div{flex:1;min-width:0}
-.entry{border-top:2px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;gap:8px}
-.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#1d1a2f;border:2px solid var(--edge)}
+.entry{border-top:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;gap:8px}
+.badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600;color:#15181d}
 .empty{color:var(--mute);text-align:center;padding:16px 0}
-.hint{font-size:13px;color:var(--mute)}.gear{border-top:2px solid var(--line);padding:10px 0}.gear b{display:block}.gear .pr{color:var(--terra);font-weight:700}.gear a{font-size:14px}.chips label{display:inline-flex;align-items:center;gap:6px;margin:4px 12px 4px 0;font-weight:400}.chips input{accent-color:var(--terra);width:20px;height:20px}ol.st{padding-left:20px;margin:4px 0}
+.hint{font-size:13px;color:var(--mute)}.gear{border-top:1px solid var(--line);padding:12px 0}.gear b{display:block}.pr{color:var(--terra);font-weight:600;font-size:14px}.gear a{font-size:14px}.chips label{display:inline-flex;align-items:center;gap:6px;margin:4px 12px 4px 0;font-weight:400}.chips input{accent-color:var(--terra);width:20px;height:20px}ol.st{padding-left:20px;margin:4px 0}
 svg.ch{width:100%;height:auto;display:block}
-.stats{display:flex;gap:10px;text-align:center}.stats>div{flex:1;background:var(--sun);color:#1d1a2f;border:2.5px solid var(--edge);border-radius:18px;padding:10px 4px}
-.stats>div:nth-child(2){background:var(--rose)}.stats>div:nth-child(3){background:var(--mint)}
-.stats b{display:block;font:700 28px Fredoka,Nunito,system-ui}
+.stats{display:flex;gap:8px;text-align:center}.stats>div{flex:1;background:var(--bg);border-radius:12px;padding:10px 4px;font-size:13px;color:var(--mute)}
+.stats b{display:block;font:700 26px var(--f);color:var(--ink)}
 .week{display:flex;gap:8px;justify-content:center;margin:12px 0 4px}
-.week i{width:36px;height:36px;border-radius:50%;border:2.5px dashed var(--mute)}
-.week i.f{background:var(--terra);border:2.5px solid var(--edge);box-shadow:2px 2px 0 var(--shc)}
-.bd{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.bd div{border:2.5px dashed var(--mute);border-radius:18px;padding:12px 10px;text-align:center;opacity:.55}
-.bd div.on{opacity:1;border:2.5px solid var(--edge);background:var(--sun);color:#1d1a2f;box-shadow:3px 3px 0 var(--shc)}
+.week i{width:32px;height:32px;border-radius:50%;border:2px solid var(--line)}
+.week i.f{background:var(--terra);border-color:var(--terra)}
+.bd{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bd div{border-radius:14px;padding:12px 10px;text-align:center;background:var(--bg);opacity:.5}
+.bd div.on{opacity:1;background:var(--sun);outline:1px solid var(--terra)}
 .bd span{font-size:28px;display:block}
-.src{padding:10px 0;border-top:2px solid var(--line)}
+.src{padding:12px 0;border-top:1px solid var(--line)}
 .src b{display:block}.src a{word-break:break-all;font-size:14px}
-.pl{border-top:2px solid var(--line);padding:12px 0}.pl b{font:600 18px Fredoka,Nunito,system-ui}.pl .tags{margin:6px 0}.pl .tags span{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;margin:2px 4px 2px 0;background:var(--bg);border:2px solid var(--edge)}.pl .tags .ok{background:var(--mint);color:#1d1a2f}.pl .tags .no{background:var(--terra);color:#1d1a2f}.pl .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pl .acts a{font-size:14px;padding:6px 4px}
+.pl{border-top:1px solid var(--line);padding:12px 0}.pl b{font-size:17px}.pl .tags{margin:6px 0}.pl .tags span{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;margin:2px 4px 2px 0;background:var(--bg);color:var(--mute)}.pl .tags .ok{background:var(--sun);color:var(--terra)}.pl .tags .no{background:color-mix(in srgb,var(--pink) 15%,var(--bg));color:var(--pink)}.pl .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pl .acts a{font-size:14px;padding:6px 4px}
 .backup{display:flex;gap:10px;margin:12px 0 10px}
-.remind{margin:16px max(16px,calc((100% - 688px) / 2)) 0;background:var(--sun);color:#1d1a2f;border:2.5px solid var(--edge);box-shadow:4px 4px 0 var(--shc);border-radius:20px;padding:14px 16px 4px}.remind[hidden]{display:none}.remind p{margin:0;font-weight:700}.remind .backup{margin:10px 0}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:600px;margin:auto;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:18px;border:2.5px solid var(--edge);box-shadow:4px 4px 0 var(--terra);font:600 16px Fredoka,Nunito,system-ui;opacity:0;translate:0 12px;pointer-events:none;transition:opacity .3s,translate .3s;z-index:6}
+.remind{margin:12px max(16px,calc((100% - 688px) / 2)) 0;background:var(--card);border:1px solid var(--terra);border-radius:14px;padding:14px 16px 4px}.remind[hidden]{display:none}.remind p{margin:0;font-weight:500}.remind .backup{margin:10px 0}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));max-width:600px;margin:auto;background:var(--ink);color:var(--bg);padding:13px 16px;border-radius:12px;font:500 15px var(--f);opacity:0;translate:0 10px;pointer-events:none;transition:opacity .3s,translate .3s;z-index:11}
 #toast.on{opacity:1;translate:0 0}
+#carl b{font-weight:700}#rt .hr{display:inline-block;min-width:58px;margin-right:8px;padding:0 8px;border-radius:999px;background:var(--sun);color:var(--terra);font:700 12px/1.7 var(--f);text-align:center}
+.fres{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--sun)}.fres .big{font:600 16px var(--f)}.fres .big b{font-size:32px;color:var(--terra)}
+.sh{font-size:20px;margin:28px 0 10px}
+.lvl{display:inline-flex;align-items:center;gap:5px;font:600 12px var(--f);padding:2px 9px;border-radius:999px;background:var(--bg);color:var(--mute);margin:4px 6px 0 0;vertical-align:middle}.lvl::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mute)}.l1::before{background:var(--terra)}.l2::before{background:var(--amb)}.l3::before{background:var(--pink)}
+.skw{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.skw h4{margin-top:0}
+.skw details{background:var(--bg);border-radius:12px;margin-bottom:8px}.skw summary{font-size:16px;padding:12px 44px 12px 14px}.skw .body{padding:0 14px 12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -161,7 +153,7 @@ svg.ch{width:100%;height:auto;display:block}
 <div class="card rose"><h3>Pourquoi il pleure et aboie ?</h3><p style="margin:0 0 6px">Note à quel moment ça commence : dès qu’il monte, dès que la voiture roule, quand il voit quelque chose dehors, ou en approchant de l’arrivée. Ça montre la cause principale.</p><ul style="margin:0;padding-left:20px"><li><b>Nausée</b> : il bave, bâille, se lèche les babines, s’immobilise ou vomit.</li><li><b>Peur</b> : il tremble, halète, essaie de sortir.</li><li><b>Réactivité</b> : il aboie sur ce qu’il voit passer, chiens, vélos, voitures. Fréquent chez un chien comme Maiko.</li><li><b>Excitation</b> : il pleure et aboie surtout en arrivant, parce qu’il pense à la balade.</li></ul></div>
 <div class="card sun"><h3>D’abord : santé et sécurité</h3><ul style="margin:0;padding-left:20px"><li><b>La nausée se soigne.</b> Le maropitant (Cerenia) a fortement réduit les vomissements en voiture dans des essais contre placebo. Seul un vétérinaire peut le prescrire. Si sa peur est forte, il peut aussi proposer un traitement pour les trajets.</li><li><b>Attache-le.</b> Lors des crash-tests du Center for Pet Safety, des caisses solides ont bien protégé les chiens, alors que beaucoup de harnais de voiture ont cédé. Une caisse fixée dans le coffre limite aussi ce qu’il voit.</li><li><b>Un repas léger</b> quelques heures avant de partir, et de l’air frais pendant le trajet.</li></ul></div>
 <div class="card sage"><h3>Pendant les trajets, dès maintenant</h3><ul style="margin:0;padding-left:20px"><li><b>Bloque la vue</b> : drap léger sur les côtés de la caisse, ou pare-soleil sur les vitres arrière. S’il ne voit plus les chiens et les vélos, il a moins de raisons d’aboyer.</li><li><b>Occupe-le</b> avec un Kong congelé ou un os à mâcher, s’il n’a pas la nausée.</li><li><b>Pars après une balade de reniflage</b>, jamais juste après une séance difficile.</li><li><b>Ne crie pas</b> : ça ajoute de l’excitation. Reste neutre et parle doucement.</li><li><b>Essaie un livre audio</b> calme, à faible volume.</li><li><b>Varie les destinations</b> : la plupart des trajets doivent mener à quelque chose d’agréable, pas seulement chez le vétérinaire.</li></ul><p class="hint" style="margin:8px 0 0"><span class="lvl l4">Pratique de terrain</span> Ces conseils viennent de vétérinaires et d’éducateurs, sans étude qui les compare.</p></div>
-<div class="card"><h3>Le plan voiture, pas à pas</h3><p style="margin:0">On commence si bas qu’il reste détendu, et on avance seulement quand il est calme et silencieux 3 fois de suite. C’est le principe de désensibilisation et contre-conditionnement recommandé par les vétérinaires. <span class="lvl l1">Preuve solide</span></p><div id="carl"></div><h4 style="font:600 16px Fredoka,Nunito,system-ui;color:var(--terra);margin:14px 0 4px">Les règles</h4><ul style="margin:0;padding-left:20px"><li>S’il pleure ou aboie, tu es allée trop vite : reviens à l’étape d’avant pendant quelques séances.</li><li>Récompense les moments de silence : une friandise lancée dans la caisse. C’est plus simple si quelqu’un d’autre conduit : ne le nourris jamais en roulant.</li><li>Séances courtes, 3 à 5 fois par semaine. Arrête toujours sur une réussite.</li></ul></div>
+<div class="card"><h3>Le plan voiture, pas à pas</h3><p style="margin:0">On commence si bas qu’il reste détendu, et on avance seulement quand il est calme et silencieux 3 fois de suite. C’est le principe de désensibilisation et contre-conditionnement recommandé par les vétérinaires. <span class="lvl l1">Preuve solide</span></p><div id="carl"></div><h4 style="font:700 15px system-ui,sans-serif;color:var(--terra);margin:16px 0 4px">Les règles</h4><ul style="margin:0;padding-left:20px"><li>S’il pleure ou aboie, tu es allée trop vite : reviens à l’étape d’avant pendant quelques séances.</li><li>Récompense les moments de silence : une friandise lancée dans la caisse. C’est plus simple si quelqu’un d’autre conduit : ne le nourris jamais en roulant.</li><li>Séances courtes, 3 à 5 fois par semaine. Arrête toujours sur une réussite.</li></ul></div>
 </section>
 <section id="journal">
 <div class="card sun"><h3>Nouvelle séance</h3>
@@ -182,11 +174,11 @@ svg.ch{width:100%;height:auto;display:block}
 <section id="gear"><div class="card sage"><h3>Pack de départ</h3><p style="margin:0">Muselière, harnais, Kong et tapis de léchage : à partir d’environ 60 € en prenant les modèles les moins chers ci-dessous, hors longe dont je n’ai pas relevé le prix.</p><p class="hint">Prix relevés sur des boutiques françaises (Zoomalia, Zooplus) lors de ma recherche du 17 décembre 2026. Certaines pages datent de quelques mois : vérifie le prix final avant d’acheter.</p></div><div id="gearl"></div></section>
 <section id="dog"><div class="card sun"><h3>Fiche de mon chien</h3><p class="hint" id="dogl"></p><div id="dogf"></div><p class="hint">Tout s’enregistre automatiquement sur cet appareil. Pense à faire une sauvegarde de temps en temps (onglet Savoir, « Mes données »).</p></div>
 <div class="card sage"><h3>Une meilleure haleine</h3><p style="margin:0">La mauvaise haleine vient le plus souvent des dents et des gencives : plaque, tartre, gencives irritées. Selon les recommandations vétérinaires (AAHA), la plupart des chiens ont déjà un début de maladie des gencives à 3 ans. Maiko a 6 ans : demande au vétérinaire de regarder ses dents à la prochaine visite. Le tartre déjà installé ne part qu’avec un détartrage, sous anesthésie.</p>
-<h4 class="h4" style="color:#1d1a2f">Le plus efficace : le brossage <span class="lvl l1">Preuve solide</span></h4><ul style="margin:0;padding-left:20px"><li><b>Tous les jours si possible.</b> Dans un essai, le brossage quotidien a été plus de 3 fois plus efficace contre la plaque qu’un bâtonnet ou des croquettes dentaires (Allan et al., 2019). Un jour sur deux aide encore ; une fois par semaine, presque rien.</li><li><b>Dentifrice pour chien uniquement</b> : celui des humains peut contenir du xylitol, toxique pour lui.</li><li>Une brosse à long manche ou un doigtier. Insiste sur l’extérieur des dents du fond, là où le tartre se forme.</li></ul>
-<h4 class="h4" style="color:#1d1a2f">L’habituer en douceur <span class="lvl l4">Pratique de terrain</span></h4><ol class="st"><li>Jours 1 à 3 : il lèche un peu de dentifrice sur ton doigt, comme une friandise.</li><li>Jours 4 à 7 : tu soulèves sa babine 2 secondes, puis tu touches une dent avec le doigt. Friandise.</li><li>Semaine 2 : la brosse avec du dentifrice sur les canines, puis les dents du fond, quelques secondes de plus chaque jour.</li><li>Objectif : environ 30 secondes de chaque côté. S’il recule ou se raidit, arrête et reprends plus doucement le lendemain.</li></ol>
+<h4 class="h4">Le plus efficace : le brossage <span class="lvl l1">Preuve solide</span></h4><ul style="margin:0;padding-left:20px"><li><b>Tous les jours si possible.</b> Dans un essai, le brossage quotidien a été plus de 3 fois plus efficace contre la plaque qu’un bâtonnet ou des croquettes dentaires (Allan et al., 2019). Un jour sur deux aide encore ; une fois par semaine, presque rien.</li><li><b>Dentifrice pour chien uniquement</b> : celui des humains peut contenir du xylitol, toxique pour lui.</li><li>Une brosse à long manche ou un doigtier. Insiste sur l’extérieur des dents du fond, là où le tartre se forme.</li></ul>
+<h4 class="h4">L’habituer en douceur <span class="lvl l4">Pratique de terrain</span></h4><ol class="st"><li>Jours 1 à 3 : il lèche un peu de dentifrice sur ton doigt, comme une friandise.</li><li>Jours 4 à 7 : tu soulèves sa babine 2 secondes, puis tu touches une dent avec le doigt. Friandise.</li><li>Semaine 2 : la brosse avec du dentifrice sur les canines, puis les dents du fond, quelques secondes de plus chaque jour.</li><li>Objectif : environ 30 secondes de chaque côté. S’il recule ou se raidit, arrête et reprends plus doucement le lendemain.</li></ol>
 <p class="hint" style="margin:6px 0 0">Le soir, à 20 h, c’est prévu dans sa routine.</p>
-<h4 class="h4" style="color:#1d1a2f">En complément</h4><p style="margin:0">Les friandises et additifs dentaires aident un peu, mais ne remplacent pas le brossage. Choisis-les avec le sceau <b>VOHC</b> (le conseil vétérinaire de la santé bucco-dentaire), qui vérifie leur efficacité : la liste officielle est en lien dans les sources. Compte-les dans sa ration.</p>
-<h4 class="h4" style="color:#1d1a2f">Va voir le vétérinaire si…</h4><ul style="margin:0;padding-left:20px"><li>son haleine sent l’ammoniaque ou l’urine (les reins) ;</li><li>elle sent sucré ou fruité, surtout s’il boit beaucoup et maigrit (le diabète) ;</li><li>ses gencives sont rouges ou saignent, une dent est cassée, il bave ou mâche d’un seul côté ;</li><li>la mauvaise odeur arrive d’un coup.</li></ul><p class="hint" style="margin:8px 0 0">S’il mange des crottes en balade, ça joue aussi : ramasse vite et récompense quand il revient vers toi.</p></div>
+<h4 class="h4">En complément</h4><p style="margin:0">Les friandises et additifs dentaires aident un peu, mais ne remplacent pas le brossage. Choisis-les avec le sceau <b>VOHC</b> (le conseil vétérinaire de la santé bucco-dentaire), qui vérifie leur efficacité : la liste officielle est en lien dans les sources. Compte-les dans sa ration.</p>
+<h4 class="h4">Va voir le vétérinaire si…</h4><ul style="margin:0;padding-left:20px"><li>son haleine sent l’ammoniaque ou l’urine (les reins) ;</li><li>elle sent sucré ou fruité, surtout s’il boit beaucoup et maigrit (le diabète) ;</li><li>ses gencives sont rouges ou saignent, une dent est cassée, il bave ou mâche d’un seul côté ;</li><li>la mauvaise odeur arrive d’un coup.</li></ul><p class="hint" style="margin:8px 0 0">S’il mange des crottes en balade, ça joue aussi : ramasse vite et récompense quand il revient vers toi.</p></div>
 <div class="card"><h3>Combien de croquettes ?</h3><p style="margin:0 0 4px">La quantité dépend surtout de ses croquettes : certaines sont bien plus caloriques que d’autres. Le calcul suit la formule des recommandations vétérinaires (AAHA) pour un adulte castré. <span class="lvl l1">Repère vétérinaire</span></p>
 <div class="row"><div><label for="f_w">Poids idéal (kg)</label><input id="f_w" type="number" inputmode="decimal" min="1" step="0.5"></div><div><label for="f_k">kcal pour 100 g</label><input id="f_k" type="number" inputmode="decimal" min="100" step="1" placeholder="ex. 370"></div></div>
 <p class="hint" style="margin:4px 0 0">Les kcal sont sur le sac, souvent écrites « énergie métabolisable ». Si c’est en kcal/kg, divise par 10 : 3 700 kcal/kg = 370 kcal pour 100 g.</p>
@@ -291,7 +283,7 @@ function show(id,dir){var prevI=TABS.findIndex(function(t){return t[0]===cur}),n
 TABS.forEach(function(t){var e=$(t[0]);e.classList.remove("in-r","in-l","drag","back");e.style.transform="";e.style.opacity="";e.classList.toggle("on",t[0]===id)});
 var sec=$(id);if(dir){void sec.offsetWidth;sec.classList.add(dir>0?"in-r":"in-l")}
 var nav=$("tabs"),b=nav.querySelector('[data-t="'+id+'"]');if(b)nav.scrollTo({left:b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2,behavior:"smooth"});
-var navTop=nav.offsetTop;if(window.scrollY>navTop)window.scrollTo({top:navTop,behavior:"instant"});
+var navTop=document.querySelector("main").offsetTop-8;if(window.scrollY>navTop)window.scrollTo({top:navTop,behavior:"instant"});
 $("dots").innerHTML=TABS.map(function(t){return"<i"+(t[0]===id?' class="on"':"")+"></i>"}).join("");[].forEach.call($("tabs").children,function(b){b.setAttribute("aria-selected",b.dataset.t===id)});history.replaceState(null,"","#"+id);if(id==="wins")wins()}
 var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},4000)}
 function nDone(){return Object.keys(S.done).length}
