@@ -15,7 +15,7 @@
     {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
   "shortcuts": [
-    {"name": "Noter une séance", "url": "./#journal", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Noter une séance", "url": "./#noter", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
     {"name": "Avant la balade", "url": "./#walk", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
   ]
 }
